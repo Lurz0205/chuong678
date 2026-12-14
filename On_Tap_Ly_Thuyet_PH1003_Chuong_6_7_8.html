@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Trắc nghiệm Lý thuyết PH1003 – Chương 6, 7 &amp; 8</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '\\[', right: '\\]', display: true}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #000000;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffff;
+    border-bottom: 1.5px solid #000000;
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .topbar-status {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .reset-btn {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+  .reset-btn:hover {
+    background: #000000;
+    color: #ffffff;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 20px 60px 20px;
+  }
+  header {
+    border-bottom: 2px solid #000000;
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+  }
+  h1 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 15.5px;
+  }
+  .section-title {
+    margin: 28px 0 14px 0;
+    padding: 6px 0;
+    border-top: 1.5px solid #000000;
+    border-bottom: 1px solid #000000;
+    font-size: 17.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .question-block {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px dotted #888888;
+  }
+  .q-text {
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16.5px;
+    line-height: 1.48;
+    color: #000000;
+    background: #ffffff;
+    border: 1px solid #555555;
+    padding: 7px 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #f2f2f2;
+    border-color: #000000;
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .opt-label {
+    font-weight: 700;
+    min-width: 20px;
+  }
+  .opt-text {
+    flex: 1;
+  }
+  .opt-mark {
+    font-weight: 700;
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+  .opt-btn.is-correct {
+    border: 2px solid #000000;
+    background: #f0f0f0;
+    font-weight: 700;
+  }
+  .opt-btn.is-wrong {
+    border: 1.5px dashed #000000;
+    background: #ffffff;
+  }
+  .opt-btn.is-wrong .opt-text {
+    text-decoration: line-through;
+  }
+  .opt-btn.is-dim {
+    opacity: 0.65;
+  }
+  .explanation {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-left: 3px solid #000000;
+    background: #fafafa;
+    font-size: 16px;
+  }
+  .explanation.show {
+    display: block;
+  }
+  .ans-line {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .exp-head {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .exp-list {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+  }
+  .exp-list li {
+    margin-bottom: 4px;
+    text-align: justify;
+  }
+  .exp-list li:last-child {
+    margin-bottom: 0;
+  }
+  .exp-short {
+    text-align: justify;
+  }
+  .katex {
+    font-size: 1.02em;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-status" id="statusBar">Đã làm: 0/64 &nbsp;|&nbsp; Đúng: 0</div>
+  <button type="button" class="reset-btn" id="resetBtn">Làm lại</button>
+</div>
+
+<div class="container">
+  <header>
+    <h1>Trắc nghiệm bẫy lý thuyết Vật lý 1 (PH1003) – Chương 6, 7 &amp; 8</h1>
+    <p class="subtitle">64 câu hỏi chuẩn đề cương PH1003 • Bấm chọn trực tiếp từng phương án để kiểm tra đáp án và lời giải chi tiết.</p>
+  </header>
+
+<div class="section-title">PHẦN I. CHƯƠNG 6: TRƯỜNG TĨNH ĐIỆN TRONG CHÂN KHÔNG (Câu 1 – Câu 20)</div>
+  <div class="question-block" data-q="1" data-ans="D">
+    <div class="q-text"><strong>Câu 1.</strong> Xét tính chất điện tích và định luật bảo toàn điện tích, phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Khi cọ xát hai vật trung hòa, điện tích mới sinh ra từ năng lượng cơ học.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Trong một hệ cô lập về điện, tổng độ lớn các điện tích luôn không đổi.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Định luật bảo toàn điện tích chỉ đúng khi các hạt mang điện đứng yên.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Tổng đại số điện tích của một hệ cô lập về điện luôn được bảo toàn.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Quá trình nhiễm điện do cọ xát chỉ là sự dịch chuyển electron từ vật này sang vật kia, không sinh ra điện tích mới từ cơ năng.</li>
+        <li><strong>B.</strong> Sai. Đại lượng được bảo toàn là tổng đại số $\sum q_i$, không phải tổng giá trị tuyệt đối $\sum |q_i|$ (ví dụ cặp electron–positron sinh ra hoặc hủy nhau làm thay đổi $\sum |q_i|$ nhưng $\sum q_i$ không đổi).</li>
+        <li><strong>C.</strong> Sai. Định luật bảo toàn điện tích đúng trong mọi trường hợp, kể cả khi các hạt chuyển động hay xảy ra tương tác hạt nhân.</li>
+        <li><strong>D.</strong> Đúng. Trong một hệ cô lập về điện, tổng đại số mọi điện tích trong hệ luôn không đổi; điện tích của mọi vật tích điện tự do đều lượng tử hóa theo bội số nguyên của điện tích nguyên tố $e$.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="2" data-ans="D">
+    <div class="q-text"><strong>Câu 2.</strong> Biểu thức độ lớn lực Coulomb $F = \dfrac{|q_1 q_2|}{4\pi\varepsilon_0 r^2}$ áp dụng trực tiếp và chính xác trong trường hợp nào sau đây?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Hai quả cầu kim loại bán kính $R$ đặt có tâm cách nhau $2{,}5R$ trong chân không.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Một điện tích điểm đứng yên và một điện tích điểm chuyển động có gia tốc trong điện môi.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Hai bản kim loại phẳng song song tích điện trái dấu đặt rất gần nhau trong chân không.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Hai vật tích điện có kích thước rất nhỏ so với khoảng cách $r$, đứng yên trong chân không.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Hai quả cầu dẫn đặt quá gần nhau ($2{,}5R$) sẽ xảy ra điện hưởng làm điện tích phân bố lại không đều trên bề mặt, không còn tương đương hai điện tích điểm tại tâm.</li>
+        <li><strong>B.</strong> Sai. Điện tích chuyển động có gia tốc còn sinh thêm tương tác từ/bức xạ điện từ, đồng thời trong điện môi cần kể đến hằng số điện môi $\varepsilon$.</li>
+        <li><strong>C.</strong> Sai. Hai bản phẳng kích thước lớn đặt rất gần nhau không thỏa điều kiện điện tích điểm.</li>
+        <li><strong>D.</strong> Đúng. Định luật Coulomb dạng chuẩn áp dụng trực tiếp cho hai điện tích điểm (kích thước không đáng kể so với khoảng cách giữa chúng) đứng yên trong chân không.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="3" data-ans="B">
+    <div class="q-text"><strong>Câu 3.</strong> Hai hạt (1) và (2) có cùng điện tích $q > 0$, khối lượng $m_1 < m_2$, bay vuông góc vào điện trường đều giữa hai bản tụ phẳng (bỏ qua trọng lực). So sánh độ lệch $y_1, y_2$ khi ra khỏi tụ trong hai trường hợp: (I) cùng động năng đầu $K_0$; (II) cùng vận tốc đầu $v_0$:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Trường hợp (I): $y_1 > y_2$; Trường hợp (II): $y_1 = y_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Trường hợp (I): $y_1 = y_2$; Trường hợp (II): $y_1 > y_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Trường hợp (I): $y_1 < y_2$; Trường hợp (II): $y_1 > y_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Trường hợp (I): $y_1 > y_2$; Trường hợp (II): $y_1 > y_2$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Hạt bay qua bản tụ dài $L$ mất thời gian $t = \dfrac{L}{v_0}$, độ lệch theo phương điện trường là $y = \dfrac{1}{2}at^2 = \dfrac{1}{2}\dfrac{qE}{m}\dfrac{L^2}{v_0^2} = \dfrac{qEL^2}{4K_0}$. Do đó khi cùng động năng $K_0$ (I) thì $y$ độc lập với $m \Rightarrow y_1 = y_2$; khi cùng vận tốc đầu $v_0$ (II) thì $y \propto 1/m$, vì $m_1 < m_2$ nên $y_1 > y_2$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="4" data-ans="B">
+    <div class="q-text"><strong>Câu 4.</strong> Xét quy luật suy giảm theo khoảng cách $r$ (ở rất xa nguồn) của độ lớn cường độ điện trường $E$ trong chân không do: (I) điện tích điểm, (II) dây thẳng dài vô hạn, (III) bản phẳng rộng vô hạn, (IV) lưỡng cực điện. Thứ tự bậc lũy thừa của $1/r$ từ thấp đến cao là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">(IV) $\to$ (I) $\to$ (II) $\to$ (III).</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">(III) $\to$ (II) $\to$ (I) $\to$ (IV).</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">(II) $\to$ (III) $\to$ (I) $\to$ (IV).</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">(III) $\to$ (I) $\to$ (II) $\to$ (IV).</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Bản phẳng vô hạn: $E = \dfrac{|\sigma|}{2\varepsilon_0} \propto r^0$; dây dài vô hạn: $E = \dfrac{|\lambda|}{2\pi\varepsilon_0 r} \propto r^{-1}$; điện tích điểm: $E \propto r^{-2}$; lưỡng cực điện: $E \propto r^{-3}$. Thứ tự tăng dần bậc của $1/r$ là (III) $\to$ (II) $\to$ (I) $\to$ (IV).</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="5" data-ans="C">
+    <div class="q-text"><strong>Câu 5.</strong> Xét các đường sức của trường tĩnh điện trong chân không. Phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Tại một điểm trong chân không có thể có hai đường sức điện giao nhau dưới góc vuông.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Quỹ đạo hạt mang điện tự do luôn trùng khít với đường sức đi qua vị trí ban đầu.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Các đường sức tĩnh điện không khép kín, xuất phát từ điện tích dương hoặc vô cùng.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Đường sức trường tĩnh điện có thể là đường cong kín khi nguồn có đối xứng cầu.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Tại mỗi điểm không gian chỉ có một vectơ $\vec{E}$ duy nhất nên các đường sức điện không bao giờ cắt nhau.</li>
+        <li><strong>B.</strong> Sai. Quỹ đạo chỉ trùng đường sức khi đường sức là đường thẳng và vận tốc ban đầu của hạt cùng phương đường sức (hoặc bằng $0$). Khi đường sức cong hoặc $\vec{v}_0$ lệch góc, quỹ đạo không trùng đường sức.</li>
+        <li><strong>C.</strong> Đúng. Trường tĩnh điện là trường thế ($\oint \vec{E}\cdot d\vec{l} = 0$) nên đường sức không bao giờ khép kín; chúng xuất phát từ điện tích dương (hoặc vô cùng) và kết thúc ở điện tích âm (hoặc vô cùng).</li>
+        <li><strong>D.</strong> Sai. Với mọi phân bố điện tích tĩnh (kể cả đối xứng cầu), đường sức tĩnh điện luôn là đường cong hở.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="6" data-ans="D">
+    <div class="q-text"><strong>Câu 6.</strong> Một lưỡng cực điện gồm hai điện tích $-q$ và $+q$ ($q > 0$) cách nhau đoạn rất nhỏ $l$. Xét điểm $M$ nằm trên trục lưỡng cực (về phía $+q$) và điểm $N$ nằm trên đường trung trực, cùng cách trung điểm lưỡng cực một khoảng $r \gg l$. Kết luận nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$\vec{p}_e$ hướng từ $+q$ sang $-q$; $\vec{E}_M$ cùng hướng $\vec{p}_e$, $\vec{E}_N$ ngược hướng $\vec{p}_e$ và $E_M = 2E_N$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$\vec{p}_e$ hướng từ $-q$ sang $+q$; $\vec{E}_M$ cùng hướng $\vec{p}_e$, $\vec{E}_N$ ngược hướng $\vec{p}_e$ và $E_M = 4E_N$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$\vec{p}_e$ hướng từ $-q$ sang $+q$; $\vec{E}_M$ và $\vec{E}_N$ đều cùng hướng $\vec{p}_e$ và $E_M = E_N$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$\vec{p}_e$ hướng từ $-q$ sang $+q$; $\vec{E}_M$ cùng hướng $\vec{p}_e$, $\vec{E}_N$ ngược hướng $\vec{p}_e$ và $E_M = 2E_N$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Theo quy ước, vectơ momen lưỡng cực điện $\vec{p}_e = q\vec{l}$ hướng từ điện tích âm $-q$ sang điện tích dương $+q$. Ở xa ($r \gg l$): trên trục $\vec{E}_M = \dfrac{2\vec{p}_e}{4\pi\varepsilon_0 r^3}$ (cùng hướng $\vec{p}_e$); trên trung trực $\vec{E}_N = -\dfrac{\vec{p}_e}{4\pi\varepsilon_0 r^3}$ (ngược hướng $\vec{p}_e$). Do đó $E_M = 2E_N$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="7" data-ans="A">
+    <div class="q-text"><strong>Câu 7.</strong> Đặt một lưỡng cực điện tự do có momen $\vec{p}_e$ vào: (I) điện trường đều $\vec{E}$ với góc $(\vec{p}_e, \vec{E}) = 60^\circ$; (II) điện trường không đều với $\vec{p}_e$ cùng hướng $\vec{E}$. Chuyển động ngay sau đó của lưỡng cực là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">(I) chỉ quay về phía $\vec{E}$ mà không tịnh tiến; (II) tịnh tiến về vùng điện trường mạnh hơn.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">(I) vừa tịnh tiến theo chiều $\vec{E}$ vừa quay; (II) đứng yên cân bằng tại chỗ.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">(I) quay về vị trí vuông góc $\vec{E}$; (II) quay tại chỗ một góc $180^\circ$ rồi dừng lại.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">(I) chỉ quay về phía $\vec{E}$ mà không tịnh tiến; (II) tịnh tiến về vùng điện trường yếu hơn.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Đúng. Trong điện trường đều, $\vec{F} = \vec{0}$ và $\vec{M} \neq \vec{0}$ nên chỉ quay về $\alpha = 0^\circ$. Trong điện trường không đều với $\vec{p}_e \uparrow\uparrow \vec{E}$, momen lực bằng $0$ còn hợp lực hướng về phía điện trường mạnh hơn ($F = p_e \dfrac{dE}{dx}$).</li>
+        <li><strong>B.</strong> Sai. Trong điện trường đều, hợp lực $\vec{F} = q\vec{E} - q\vec{E} = \vec{0}$ nên lưỡng cực không tịnh tiến; trong điện trường không đều, hai đầu chịu lực có độ lớn khác nhau nên không đứng yên.</li>
+        <li><strong>C.</strong> Sai. Momen ngẫu lực $\vec{M} = \vec{p}_e \times \vec{E}$ luôn kéo lưỡng cực quay về vị trí cùng hướng $\vec{E}$ ($\alpha = 0^\circ$), không phải $90^\circ$ hay $180^\circ$.</li>
+        <li><strong>D.</strong> Sai. Ở trường hợp (II), vì $\vec{p}_e$ cùng chiều $\vec{E}$ nên đầu $+q$ nằm ở vùng điện trường mạnh hơn (nếu $E$ tăng theo chiều $\vec{E}$), lực kéo về phía điện trường mạnh thắng thế.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="8" data-ans="A">
+    <div class="q-text"><strong>Câu 8.</strong> Một lưỡng cực điện có momen $\vec{p}_e$ đặt trong điện trường đều $\vec{E}$, hợp với $\vec{E}$ góc $\alpha$. Phát biểu nào sau đây <strong>đúng</strong> về thế năng $U$, trạng thái cân bằng và công ngoại lực quay chậm lưỡng cực?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Cân bằng bền tại $\alpha = 0^\circ$ ($U = -p_e E$); công ngoại lực quay từ $0^\circ$ đến $180^\circ$ là $2p_e E$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Cân bằng bền tại $\alpha = 180^\circ$ ($U = -p_e E$); công ngoại lực quay từ $180^\circ$ đến $0^\circ$ là $p_e E$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Công ngoại lực quay chậm lưỡng cực từ $\alpha = 0^\circ$ đến $\alpha = 180^\circ$ bằng $0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Tại $\alpha = 90^\circ$, thế năng $U = 0$ và độ lớn momen ngẫu lực điện cũng bằng $0$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Đúng. Thế năng $U = -\vec{p}_e\cdot\vec{E} = -p_e E\cos\alpha$ đạt cực tiểu $-p_e E$ tại $\alpha = 0^\circ$ (cân bằng bền) và cực đại $+p_e E$ tại $\alpha = 180^\circ$ (cân bằng không bền). Công tối thiểu của ngoại lực là $A_{\text{ngoại}} = U(180^\circ) - U(0^\circ) = 2p_e E$.</li>
+        <li><strong>B.</strong> Sai. Tại $\alpha = 180^\circ$ thế năng cực đại ($+p_e E$), đó là cân bằng không bền.</li>
+        <li><strong>C.</strong> Sai. Dù momen lực tại hai đầu mút đều bằng $0$, trong suốt quá trình quay từ $0^\circ$ đến $180^\circ$ ngoại lực phải thắng momen kéo ngược của điện trường nên $A_{\text{ngoại}} = 2p_e E \neq 0$.</li>
+        <li><strong>D.</strong> Sai. Tại $\alpha = 90^\circ$, $U = 0$ nhưng độ lớn momen lực $M = p_e E \sin 90^\circ = p_e E$ đạt giá trị cực đại.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="9" data-ans="C">
+    <div class="q-text"><strong>Câu 9.</strong> Xét một vòng dây tròn mảnh bán kính $R$ tích điện đều $Q > 0$ trong chân không. Khi di chuyển dọc trục đối xứng từ tâm $O$ ($x = 0$) ra xa vô cùng, độ lớn cường độ điện trường $E(x)$:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">không đổi trong đoạn $0 \le x \le R$ rồi giảm theo quy luật $1/x^2$ khi $x > R$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">bằng $0$ tại tâm $O$, đạt cực đại tại $x = R$ rồi giảm dần về $0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">bằng $0$ tại tâm $O$, đạt cực đại tại $x = R/\sqrt{2}$ rồi giảm dần về $0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">đạt cực đại tại tâm $O$ rồi giảm đơn điệu về $0$ khi $x \to +\infty$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Cường độ điện trường trên trục vòng tròn tích điện đều là $E(x) = \dfrac{Qx}{4\pi\varepsilon_0 (x^2 + R^2)^{3/2}}$. Tại $x = 0$ thì $E = 0$; lấy đạo hàm $\dfrac{dE}{dx} = 0 \Rightarrow R^2 - 2x^2 = 0 \Rightarrow x = \dfrac{R}{\sqrt{2}}$ là vị trí đạt cực đại, sau đó giảm dần về $0$ khi $x \to +\infty$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="10" data-ans="D">
+    <div class="q-text"><strong>Câu 10.</strong> Áp dụng định lý Gauss $\oint_S \vec{E}\cdot d\vec{S} = \dfrac{\sum q_{\text{trong}}}{\varepsilon_0}$ cho mặt cầu kín $S$ bao bọc ba điện tích điểm dương. Nếu dịch chuyển ba điện tích này lại gần sát mặt cầu hơn (vẫn nằm trong $S$), phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Nếu tổng đại số điện tích trong $S$ bằng $0$ thì $\vec{E}$ tại mọi điểm trên $S$ phải bằng $\vec{0}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Thông lượng toàn phần $\Phi_E$ qua mặt cầu tăng lên đáng kể.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Vectơ $\vec{E}$ trong tích phân chỉ do các điện tích nằm bên trong mặt kín $S$ gây ra.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Cường độ $\vec{E}$ tại các điểm trên $S$ thay đổi nhưng thông lượng toàn phần $\Phi_E$ không đổi.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. $\sum q_{\text{trong}} = 0$ chỉ suy ra $\Phi_E = 0$, không suy ra $\vec{E} = \vec{0}$ tại mọi điểm trên $S$ (ví dụ lưỡng cực đặt trong $S$ hoặc điện tích đặt ngoài $S$).</li>
+        <li><strong>B.</strong> Sai. Thông lượng toàn phần $\Phi_E = \dfrac{\sum q_{\text{trong}}}{\varepsilon_0}$ chỉ phụ thuộc tổng điện tích bên trong $S$, không phụ thuộc vị trí phân bố của chúng bên trong $S$.</li>
+        <li><strong>C.</strong> Sai. Vectơ $\vec{E}$ trong định lý Gauss luôn là điện trường tổng hợp do cả điện tích bên trong lẫn bên ngoài $S$ gây ra (dù phần đóng góp vào thông lượng toàn phần của điện tích bên ngoài bằng $0$).</li>
+        <li><strong>D.</strong> Đúng. Khi dịch chuyển điện tích trong $S$, điện trường $\vec{E}$ tại từng điểm trên mặt cầu thay đổi, nhưng tổng điện tích bị bao bọc giữ nguyên nên $\Phi_E$ không đổi.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="11" data-ans="C">
+    <div class="q-text"><strong>Câu 11.</strong> Đặt một điện tích điểm $q > 0$ ngay tại <strong>một đỉnh</strong> của một hình lập phương tưởng tượng cạnh $a$ trong chân không. Thông lượng điện trường gửi qua toàn bộ 6 mặt ($\Phi_{\text{tp}}$) và qua <strong>mỗi mặt không đi qua đỉnh chứa $q$</strong> ($\Phi_{\text{mặt}}$) lần lượt bằng:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$\Phi_{\text{tp}} = \dfrac{q}{6\varepsilon_0}$ và $\Phi_{\text{mặt}} = \dfrac{q}{36\varepsilon_0}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$\Phi_{\text{tp}} = \dfrac{q}{8\varepsilon_0}$ và $\Phi_{\text{mặt}} = 0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$\Phi_{\text{tp}} = \dfrac{q}{8\varepsilon_0}$ và $\Phi_{\text{mặt}} = \dfrac{q}{24\varepsilon_0}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$\Phi_{\text{tp}} = \dfrac{q}{8\varepsilon_0}$ và $\Phi_{\text{mặt}} = \dfrac{q}{48\varepsilon_0}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Ghép $8$ hình lập phương cạnh $a$ để điện tích $q$ nằm đúng tâm khối lập phương lớn cạnh $2a$, theo đối xứng $\Phi_{\text{tp}} = \dfrac{q}{8\varepsilon_0}$. Có $3$ mặt đi qua đỉnh chứa $q$ có đường sức nằm song song mặt nên thông lượng bằng $0$; toàn bộ thông lượng $\Phi_{\text{tp}}$ chia đều cho $3$ mặt còn lại nên $\Phi_{\text{mặt}} = \dfrac{1}{3}\Phi_{\text{tp}} = \dfrac{q}{24\varepsilon_0}$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="12" data-ans="D">
+    <div class="q-text"><strong>Câu 12.</strong> Xét hai quả cầu đặc cách điện cùng bán kính $R$: quả cầu (1) có mật độ điện khối không đổi $\rho_1 = \rho_0$; quả cầu (2) có mật độ điện khối $\rho_2 = kr$ (với $r$ là khoảng cách tới tâm). Bên trong mỗi quả cầu ($0 \le r \le R$), độ lớn cường độ điện trường phụ thuộc vào $r$ theo quy luật:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$E_1(r) \propto r$ và $E_2(r) \propto r^3$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$E_1(r) = \text{const}$ và $E_2(r) \propto r$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$E_1(r) \propto r^2$ và $E_2(r) \propto r^3$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$E_1(r) \propto r$ và $E_2(r) \propto r^2$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Áp dụng định lý Gauss cho mặt cầu bán kính $r$: $E(r)\cdot 4\pi r^2 = \dfrac{q_{\text{trong}}}{\varepsilon_0}$. Với $\rho_1 = \rho_0$: $q_{\text{trong}} = \rho_0\dfrac{4}{3}\pi r^3 \Rightarrow E_1 \propto r$. Với $\rho_2 = kr$: $q_{\text{trong}} = \int_0^r (kr')4\pi r'^2 dr' = \pi k r^4 \Rightarrow E_2 \propto r^2$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="13" data-ans="A">
+    <div class="q-text"><strong>Câu 13.</strong> Hai vỏ cầu mỏng đồng tâm, cách điện, tích điện đều với điện tích vỏ trong là $-Q$ và vỏ ngoài là $+Q$ ($Q > 0$). Gọi $E_1, E_2, E_3$ lần lượt là độ lớn điện trường tại tâm chung, khoảng giữa hai vỏ, và bên ngoài vỏ ngoài. Kết luận đúng là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$E_1 = 0$, $E_2 > 0$, $E_3 = 0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$E_1 = 0$, $E_2 = 0$, $E_3 > 0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$E_1 = 0$, $E_2 > 0$, $E_3 > 0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$E_1 > 0$, $E_2 > 0$, $E_3 = 0$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Dùng mặt Gauss hình cầu đồng tâm: trong vỏ trong $q_{\text{trong}} = 0 \Rightarrow E_1 = 0$; khoảng giữa hai vỏ $q_{\text{trong}} = -Q \neq 0 \Rightarrow E_2 > 0$; ngoài vỏ ngoài $q_{\text{trong}} = -Q + Q = 0 \Rightarrow E_3 = 0$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="14" data-ans="D">
+    <div class="q-text"><strong>Câu 14.</strong> Hai mặt phẳng cách điện rộng vô hạn đặt song song nhau, tích điện đều với mật độ điện mặt lần lượt là $+\sigma$ và $-3\sigma$ ($\sigma > 0$). Độ lớn cường độ điện trường tại điểm $A$ nằm giữa hai mặt phẳng và điểm $B$ nằm bên ngoài hai mặt phẳng lần lượt bằng:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$E_A = \dfrac{3\sigma}{2\varepsilon_0}$ và $E_B = \dfrac{\sigma}{2\varepsilon_0}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$E_A = \dfrac{4\sigma}{\varepsilon_0}$ và $E_B = 0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$E_A = \dfrac{\sigma}{\varepsilon_0}$ và $E_B = \dfrac{2\sigma}{\varepsilon_0}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$E_A = \dfrac{2\sigma}{\varepsilon_0}$ và $E_B = \dfrac{\sigma}{\varepsilon_0}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Mỗi mặt phẳng gây ra điện trường đều $E_1 = \dfrac{\sigma}{2\varepsilon_0}$ (hướng ra xa bản dương) và $E_2 = \dfrac{3\sigma}{2\varepsilon_0}$ (hướng vào bản âm). Giữa hai bản hai vectơ cùng chiều: $E_A = E_1 + E_2 = \dfrac{2\sigma}{\varepsilon_0}$. Ngoài hai bản hai vectơ ngược chiều: $E_B = |E_2 - E_1| = \dfrac{\sigma}{\varepsilon_0}$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="15" data-ans="D">
+    <div class="q-text"><strong>Câu 15.</strong> Bài toán nào sau đây <strong>không thể</strong> dùng trực tiếp định lý Gauss dạng tích phân mặt để tìm biểu thức giải tích của cường độ điện trường?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Điện trường cách trục một sợi dây thẳng dài vô hạn tích điện đều khoảng $r$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Điện trường bên trong và bên ngoài một quả cầu đặc tích điện đối xứng cầu.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Điện trường tại điểm bất kỳ bên ngoài một mặt phẳng rộng vô hạn tích điện đều.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Điện trường tại điểm trên trục một đĩa tròn mỏng hữu hạn bán kính $R$ tích điện đều.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Dùng được (không chọn). Có đối xứng trụ, chọn mặt Gauss hình trụ đồng trục với dây.</li>
+        <li><strong>B.</strong> Dùng được (không chọn). Có đối xứng cầu, chọn mặt Gauss hình cầu đồng tâm.</li>
+        <li><strong>C.</strong> Dùng được (không chọn). Có đối xứng phẳng, chọn mặt Gauss hình trụ vuông góc mặt phẳng.</li>
+        <li><strong>D.</strong> Không dùng trực tiếp được (đáp án cần chọn). Đĩa tròn hữu hạn không có tính đối xứng đủ cao để đưa $E$ ra khỏi dấu tích phân mặt Gauss; phải tính bằng tích phân trực tiếp theo định luật Coulomb.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="16" data-ans="A">
+    <div class="q-text"><strong>Câu 16.</strong> Trong trường tĩnh điện, đặt một electron ($q = -e < 0$) không vận tốc đầu tại $A$ rồi thả nhẹ cho chỉ chịu tác dụng lực tĩnh điện, electron tự dịch chuyển tới $B$. Kết luận nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$V_B > V_A$, lực tĩnh điện sinh công dương $A_{AB} > 0$ và thế năng tĩnh điện giảm.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$V_B > V_A$, lực tĩnh điện sinh công âm $A_{AB} < 0$ và thế năng tĩnh điện tăng.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$V_B < V_A$, lực tĩnh điện sinh công dương $A_{AB} > 0$ và thế năng tĩnh điện giảm.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$V_B = V_A$, lực tĩnh điện không sinh công và thế năng tĩnh điện không đổi.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Electron tự chuyển động từ trạng thái đứng yên nên động năng tăng, do đó lực tĩnh điện sinh công dương $A_{AB} > 0$ và thế năng $W_t = qV$ giảm. Vì $A_{AB} = q(V_A - V_B) = -e(V_A - V_B) > 0$ nên $V_B > V_A$ (điện tích âm tự chuyển động về nơi có điện thế cao hơn).</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="17" data-ans="C">
+    <div class="q-text"><strong>Câu 17.</strong> Khi thiết lập biểu thức điện thế $V(r)$ trong chân không, trường hợp nào sau đây <strong>không thể</strong> chọn mốc điện thế ở xa vô cùng ($V(\infty) = 0$)?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Một lưỡng cực điện gồm hai điện tích điểm trái dấu.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Một quả cầu kim loại bán kính $R$ tích điện đều.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Một sợi dây thẳng dài vô hạn tích điện đều mật độ $\lambda$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Một đĩa tròn hữu hạn bán kính $R$ tích điện đều.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Chọn được (không chọn). Lưỡng cực điện có $E \propto 1/r^3$ ở xa nên $V \propto 1/r^2 \to 0$ khi $r \to \infty$.</li>
+        <li><strong>B.</strong> Chọn được (không chọn). Quả cầu hữu hạn có $E \propto 1/r^2$ khi $r \to \infty$ nên tích phân $\int_r^\infty E\,dr$ hội tụ.</li>
+        <li><strong>C.</strong> Không chọn được (đáp án cần chọn). Dây dài vô hạn kéo dài ra tới vô cùng và có $E \propto 1/r$, tích phân $\int_r^\infty \dfrac{dr}{r} = \ln r \big|_r^\infty$ phân kỳ nên phải chọn mốc tại khoảng cách hữu hạn $r_0$.</li>
+        <li><strong>D.</strong> Chọn được (không chọn). Đĩa tròn kích thước hữu hạn có $E \propto 1/r^2$ ở rất xa nên điện thế hội tụ về $0$ tại vô cùng.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="18" data-ans="D">
+    <div class="q-text"><strong>Câu 18.</strong> Trong một vùng không gian, điện trường hướng theo chiều dương trục $Ox$ với $E_x = Cx^3$ ($C > 0$). Chọn mốc điện thế $V(0) = 0$, biểu thức điện thế $V(x)$ là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$V(x) = -3Cx^2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$V(x) = +\dfrac{Cx^4}{4}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$V(x) = +3Cx^2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$V(x) = -\dfrac{Cx^4}{4}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Từ $E_x = -\dfrac{dV}{dx}$ suy ra $V(x) - V(0) = -\int_0^x E_x\,dx = -\int_0^x Cx^3\,dx = -\dfrac{Cx^4}{4}$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="19" data-ans="A">
+    <div class="q-text"><strong>Câu 19.</strong> Từ liên hệ $\vec{E} = -\vec{\text{grad}}\,V$ (chọn gốc điện thế ở vô cùng), nhận định nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Mặt trung trực của lưỡng cực điện ($+q, -q$) có $V = 0$ nhưng $\vec{E} \neq \vec{0}$ tại mọi điểm.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Thông lượng điện trường gửi qua một mặt đẳng thế hở bất kỳ luôn bằng $0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Tại mọi điểm có điện thế $V = 0$ thì cường độ điện trường $\vec{E}$ nhất thiết phải bằng $\vec{0}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Tại trung điểm đoạn nối hai điện tích $+q$ và $+q$, cả $E$ lẫn $V$ đều bằng $0$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Đúng. Mọi điểm trên mặt trung trực cách đều $+q$ và $-q$ nên $V = 0$ (mặt đẳng thế), trong khi $\vec{E}$ khác $\vec{0}$ và vuông góc với mặt phẳng này.</li>
+        <li><strong>B.</strong> Sai. Vectơ $\vec{E}$ luôn vuông góc với mặt đẳng thế nên thông lượng $\int \vec{E}\cdot d\vec{S}$ qua một mặt đẳng thế hở nói chung khác $0$.</li>
+        <li><strong>C.</strong> Sai. $E$ phụ thuộc vào độ biến thiên (đạo hàm không gian) của $V$, không phụ thuộc giá trị $V$ tại một điểm đơn lẻ.</li>
+        <li><strong>D.</strong> Sai. Tại trung điểm hai điện tích $+q$ và $+q$, cường độ điện trường triệt tiêu ($E = 0$) nhưng điện thế tổng cộng $V = 2\dfrac{q}{4\pi\varepsilon_0 (d/2)} > 0$.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="20" data-ans="B">
+    <div class="q-text"><strong>Câu 20.</strong> Xét hai vật hình cầu cùng bán kính $R$, tích điện đều $Q > 0$ (gốc điện thế ở vô cùng): (1) vỏ cầu mỏng cách điện; (2) quả cầu đặc cách điện. Quan hệ giữa điện thế tại tâm $V(0)$ và điện thế bề mặt $V(R)$ là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Vỏ cầu mỏng: $V_1(0) = 0$; Quả cầu đặc: $V_2(0) = V_2(R)$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Vỏ cầu mỏng: $V_1(0) = V_1(R)$; Quả cầu đặc: $V_2(0) = 1{,}5\,V_2(R)$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Vỏ cầu mỏng: $V_1(0) = V_1(R)$; Quả cầu đặc: $V_2(0) = V_2(R)$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Vỏ cầu mỏng: $V_1(0) = V_1(R)$; Quả cầu đặc: $V_2(0) = 2\,V_2(R)$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Vỏ cầu mỏng có $E = 0$ bên trong nên $V_1(0) = V_1(R) = \dfrac{Q}{4\pi\varepsilon_0 R}$. Quả cầu đặc có $E(r) = \dfrac{Qr}{4\pi\varepsilon_0 R^3}$ bên trong nên $V_2(0) - V_2(R) = \int_0^R E(r)\,dr = \dfrac{Q}{8\pi\varepsilon_0 R} = 0{,}5\,V_2(R) \Rightarrow V_2(0) = 1{,}5\,V_2(R)$.</div>
+    </div>
+  </div>
+<div class="section-title">PHẦN II. CHƯƠNG 7: ĐIỆN TRƯỜNG TRONG ĐIỆN MÔI &amp; VẬT DẪN (Câu 21 – Câu 42)</div>
+  <div class="question-block" data-q="21" data-ans="B">
+    <div class="q-text"><strong>Câu 21.</strong> Xét đơn vị đo chuẩn SI của các đại lượng trong trường tĩnh điện, phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Hằng số điện $\varepsilon_0$ và hằng số điện môi $\varepsilon$ đều không có thứ nguyên trong hệ SI.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Cảm ứng điện $D$, vectơ phân cực $P_e$ và mật độ điện mặt $\sigma$ cùng có đơn vị $\text{C/m}^2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Cường độ điện trường $E$, cảm ứng điện $D$ và vectơ phân cực $P_e$ cùng có đơn vị $\text{V/m}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Điện thế $V$ và vectơ phân cực điện môi $P_e$ cùng có đơn vị chuẩn SI là $\text{J/C}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Hằng số điện môi $\varepsilon$ không thứ nguyên nhưng $\varepsilon_0 = 8{,}85\cdot 10^{-12}\text{ F/m}$ (hoặc $\text{C}^2/(\text{N}\cdot\text{m}^2)$) có thứ nguyên.</li>
+        <li><strong>B.</strong> Đúng. Từ $\vec{D} = \varepsilon_0 \vec{E} + \vec{P}_e$ và $\sigma_{\text{lk}} = P_{en}$, cả $D, P_e, \sigma$ đều đo bằng $\text{C/m}^2$; còn độ cảm điện $\chi_e$ và hằng số điện môi $\varepsilon$ không thứ nguyên.</li>
+        <li><strong>C.</strong> Sai. Chỉ $E$ có đơn vị $\text{V/m}$; $D$ và $P_e$ có đơn vị $\text{C/m}^2$.</li>
+        <li><strong>D.</strong> Sai. $V$ có đơn vị $\text{V} = \text{J/C}$, còn $P_e$ là momen lưỡng cực trên đơn vị thể tích nên đơn vị là $(\text{C}\cdot\text{m})/\text{m}^3 = \text{C/m}^2$.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="22" data-ans="A">
+    <div class="q-text"><strong>Câu 22.</strong> Xét mối liên hệ $\vec{D} = \varepsilon_0 \vec{E} + \vec{P}_e$ và định lý Gauss đối với vectơ cảm ứng điện $\vec{D}$ trong điện môi, phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Thông lượng của $\vec{D}$ qua mặt kín $S$ chỉ phụ thuộc tổng đại số điện tích tự do bên trong $S$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Khi lấp đầy điện môi đồng chất và giữ nguyên điện tích tự do, độ lớn $\vec{D}$ giảm đi $\varepsilon$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Trong chân không ($\varepsilon = 1$), vectơ $\vec{D}$ và vectơ $\vec{E}$ có cùng đơn vị và cùng độ lớn.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Thông lượng của $\vec{D}$ qua mặt kín $S$ phụ thuộc tổng đại số cả điện tích tự do và liên kết trong $S$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Đúng. Định lý Gauss cho cảm ứng điện viết là $\oint_S \vec{D}\cdot d\vec{S} = \sum q_{\text{tự do, trong}}$, chỉ phụ thuộc điện tích tự do bị bao bọc bởi $S$.</li>
+        <li><strong>B.</strong> Sai. Trong điện môi đồng chất đẳng hướng lấp đầy không gian (hay khe tụ cô lập), $E$ giảm $\varepsilon$ lần nhưng $D = \varepsilon_0 \varepsilon E$ giữ nguyên không đổi.</li>
+        <li><strong>C.</strong> Sai. Trong chân không $\vec{D} = \varepsilon_0\vec{E}$, hai vectơ khác cả độ lớn lẫn đơn vị đo.</li>
+        <li><strong>D.</strong> Sai. Thông lượng của $\vec{E}$ mới phụ thuộc tổng điện tích tự do cộng liên kết; còn $\vec{D}$ đã loại bỏ đóng góp nguồn của điện tích liên kết.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="23" data-ans="A">
+    <div class="q-text"><strong>Câu 23.</strong> Một tụ điện phẳng tích điện tự do $\pm Q$ trên hai bản kim loại, khoảng giữa lấp đầy điện môi đồng chất hằng số $\varepsilon > 1$. So với điện tích tự do trên bản kim loại tiếp xúc, điện tích liên kết trên mặt điện môi có:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">dấu trái dấu và độ lớn $Q_{\text{lk}} = \dfrac{\varepsilon - 1}{\varepsilon}Q$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">dấu cùng dấu và độ lớn $Q_{\text{lk}} = \dfrac{Q}{\varepsilon}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">dấu trái dấu và độ lớn $Q_{\text{lk}} = \dfrac{\varepsilon}{\varepsilon - 1}Q$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">dấu trái dấu và độ lớn $Q_{\text{lk}} = Q$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Độ lớn mật độ điện tích liên kết $\sigma_{\text{lk}} = P_e = \varepsilon_0(\varepsilon - 1)E = \varepsilon_0(\varepsilon - 1)\dfrac{\sigma}{\varepsilon_0\varepsilon} = \dfrac{\varepsilon - 1}{\varepsilon}\sigma \Rightarrow Q_{\text{lk}} = \dfrac{\varepsilon - 1}{\varepsilon}Q < Q$, và luôn trái dấu với bản kim loại tiếp xúc.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="24" data-ans="D">
+    <div class="q-text"><strong>Câu 24.</strong> Xét mặt phân cách giữa hai môi trường điện môi đồng chất có hằng số điện môi $\varepsilon_1 \neq \varepsilon_2$ (không có điện tích tự do phân bố trên mặt phân cách). Các thành phần tiếp tuyến ($t$) và pháp tuyến ($n$) của $\vec{E}$ và $\vec{D}$ qua mặt phân cách thỏa mãn:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$E_{1t} = E_{2t}$ và $E_{1n} = E_{2n}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$E_{1n} = E_{2n}$ và $D_{1t} = D_{2t}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$D_{1t} = D_{2t}$ và $D_{1n} = D_{2n}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$E_{1t} = E_{2t}$ và $D_{1n} = D_{2n}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Từ $\oint \vec{E}\cdot d\vec{l} = 0$ qua vòng chữ nhật mảnh vắt ngang mặt phân cách suy ra $E_{1t} = E_{2t}$. Từ $\oint \vec{D}\cdot d\vec{S} = q_{\text{td}} = 0$ qua mặt trụ mỏng vắt ngang mặt phân cách suy ra $D_{1n} = D_{2n}$ (nên $\varepsilon_1 E_{1n} = \varepsilon_2 E_{2n}$).</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="25" data-ans="B">
+    <div class="q-text"><strong>Câu 25.</strong> Một quả cầu kim loại cô lập mang điện tích $Q > 0$ đang ở chân không được nhúng ngập hoàn toàn vào bể dầu điện môi đồng chất có hằng số $\varepsilon > 1$. Ngay sát mặt ngoài quả cầu:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$Q$ giảm $\varepsilon$ lần, $E$ giảm $\varepsilon$ lần, $D$ giảm $\varepsilon$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$E$ giảm $\varepsilon$ lần, $D$ không đổi, $V$ giảm $\varepsilon$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$E$ không đổi, $D$ tăng $\varepsilon$ lần, $V$ không đổi.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$E$ giảm $\varepsilon$ lần, $D$ giảm $\varepsilon$ lần, $V$ giảm $\varepsilon$ lần.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Quả cầu cô lập nên điện tích tự do $Q$ không đổi. Theo định lý Gauss cho $\vec{D}$: $D = \dfrac{Q}{4\pi R^2}$ không đổi. Do đó $E = \dfrac{D}{\varepsilon_0\varepsilon}$ giảm $\varepsilon$ lần và $V = \dfrac{Q}{4\pi\varepsilon_0\varepsilon R}$ giảm $\varepsilon$ lần.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="26" data-ans="C">
+    <div class="q-text"><strong>Câu 26.</strong> Hai điện tích điểm $q_1, q_2$ đặt cố định trong dầu điện môi đồng chất rất rộng có hằng số $\varepsilon > 1$. Nguyên nhân làm lực tĩnh điện tổng hợp tác dụng lên $q_2$ giảm $\varepsilon$ lần so với trong chân không là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">hằng số điện $\varepsilon_0$ của không gian tăng lên $\varepsilon$ lần trong dầu.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">định luật Coulomb trong điện môi chuyển sang tỉ lệ nghịch với $r^3$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$q_2$ chịu thêm lực ngược chiều từ các điện tích liên kết của dầu bị phân cực.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">một phần điện tích của $q_1$ và $q_2$ khuếch tán sang các phân tử dầu.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. $\varepsilon_0$ là hằng số vật lý cơ bản của chân không, không thay đổi theo môi trường.</li>
+        <li><strong>B.</strong> Sai. Trong điện môi đồng chất vô hạn, lực vẫn tỉ lệ nghịch với $r^2$: $F = \dfrac{|q_1 q_2|}{4\pi\varepsilon_0\varepsilon r^2}$.</li>
+        <li><strong>C.</strong> Đúng. Lực tương tác trực tiếp giữa $q_1$ và $q_2$ vẫn như trong chân không, nhưng điện môi phân cực tạo lớp điện tích liên kết trái dấu bao quanh $q_1$, sinh điện trường ngược chiều làm trường tổng hợp và lực lên $q_2$ giảm $\varepsilon$ lần.</li>
+        <li><strong>D.</strong> Sai. Điện môi là chất cách điện nên điện tích tự do $q_1, q_2$ không khuếch tán vào dầu.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="27" data-ans="B">
+    <div class="q-text"><strong>Câu 27.</strong> Một tụ phẳng lấp đầy hai khối điện môi cùng thể tích có hằng số $\varepsilon_1 \neq \varepsilon_2$. Tỉ số năng lượng điện trường $\dfrac{U_1}{U_2}$ trong hai khối khi ghép nối tiếp (mặt phân cách song song hai bản) và ghép song song (mặt phân cách vuông góc hai bản) lần lượt là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Nối tiếp: $1$; Song song: $1$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Nối tiếp: $\dfrac{\varepsilon_2}{\varepsilon_1}$; Song song: $\dfrac{\varepsilon_1}{\varepsilon_2}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Nối tiếp: $\dfrac{\varepsilon_1}{\varepsilon_2}$; Song song: $\dfrac{\varepsilon_2}{\varepsilon_1}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Nối tiếp: $\dfrac{\varepsilon_2}{\varepsilon_1}$; Song song: $\dfrac{\varepsilon_2}{\varepsilon_1}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Hai khối cùng thể tích nên $\dfrac{U_1}{U_2} = \dfrac{w_1}{w_2}$. Ghép nối tiếp có cùng $D$ ($D_1 = D_2$) nên $w = \dfrac{D^2}{2\varepsilon_0\varepsilon} \Rightarrow \dfrac{U_1}{U_2} = \dfrac{\varepsilon_2}{\varepsilon_1}$. Ghép song song có cùng $E$ ($E_1 = E_2$) nên $w = \dfrac{1}{2}\varepsilon_0\varepsilon E^2 \Rightarrow \dfrac{U_1}{U_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="28" data-ans="A">
+    <div class="q-text"><strong>Câu 28.</strong> Một quả cầu kim loại đặc bán kính $R$ đặt cô lập trong chân không, mang điện tích $Q > 0$ (chọn $V(\infty) = 0$). Tại tâm quả cầu khi cân bằng tĩnh điện:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$E = 0$ và $V = \dfrac{Q}{4\pi\varepsilon_0 R}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$E = \dfrac{Q}{4\pi\varepsilon_0 R^2}$ và $V = 0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$E = \dfrac{Q}{4\pi\varepsilon_0 R^2}$ và $V = \dfrac{Q}{4\pi\varepsilon_0 R}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$E = 0$ và $V = 0$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Vật dẫn cân bằng tĩnh điện có $E = 0$ tại mọi điểm bên trong, nên toàn bộ vật dẫn là một khối đẳng thế có điện thế bằng điện thế bề mặt: $V(0) = V(R) = \dfrac{Q}{4\pi\varepsilon_0 R}$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="29" data-ans="D">
+    <div class="q-text"><strong>Câu 29.</strong> Xét một vật dẫn có hình dạng bất kỳ (có chỗ lồi nhọn và chỗ lõm) đang cân bằng tĩnh điện và mang điện tích dương. Phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Điện tích phân bố đều trong toàn bộ thể tích vật dẫn để giữ điện thế không đổi.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Vectơ cường độ điện trường sát bề mặt ngoài hợp với mặt vật dẫn một góc nhọn.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Điện tích tập trung nhiều nhất ở các vùng lõm sâu trên bề mặt vật dẫn.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Điện tích chỉ phân bố trên bề mặt ngoài và tập trung dày nhất ở các mũi nhọn.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Bên trong vật dẫn cân bằng tĩnh điện có $E = 0 \Rightarrow \rho = 0$, điện tích dư không tồn tại trong thể tích mà chỉ nằm trên bề mặt ngoài.</li>
+        <li><strong>B.</strong> Sai. Bề mặt vật dẫn là mặt đẳng thế nên vectơ $\vec{E}$ ngay sát bề mặt ngoài luôn vuông góc với bề mặt ($E = \sigma/\varepsilon_0$).</li>
+        <li><strong>C.</strong> Sai. Tại vùng lõm sâu, mật độ điện tích rất nhỏ (xấp xỉ bằng $0$).</li>
+        <li><strong>D.</strong> Đúng. Trên bề mặt vật dẫn cân bằng tĩnh điện, mật độ điện mặt $\sigma$ càng lớn tại nơi có bán kính cong càng nhỏ (mũi nhọn, góc cạnh).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="30" data-ans="D">
+    <div class="q-text"><strong>Câu 30.</strong> Về tác dụng màn chắn tĩnh điện của một vỏ kim loại rỗng kín, dày (lồng Faraday), phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Vỏ rỗng không nối đất chắn được cả điện trường từ ngoài vào lẫn từ trong ra ngoài.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Vỏ rỗng chỉ chắn được điện trường bên ngoài lọt vào trong khi vỏ được nối đất.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Nối đất vỏ rỗng làm điện trường trong khoang bằng $0$ ngay cả khi đặt điện tích trong khoang.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Vỏ rỗng không nối đất chắn được điện trường ngoài vào trong nhưng không chắn điện trường từ trong ra ngoài.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Nếu đặt điện tích $+q$ trong khoang của vỏ không nối đất, mặt ngoài vỏ xuất hiện điện tích $+q$ tạo ra điện trường bên ngoài nên không chắn được trường từ trong ra.</li>
+        <li><strong>B.</strong> Sai. Không cần nối đất, điện tích hưởng ứng trên mặt ngoài vỏ rỗng đã tự triệt tiêu hoàn toàn điện trường ngoài bên trong khoang rỗng.</li>
+        <li><strong>C.</strong> Sai. Nối đất chỉ khử điện tích mặt ngoài (làm $E_{\text{ngoài}} = 0$), còn trong khoang rỗng chứa điện tích $+q$ thì điện trường vẫn khác $0$.</li>
+        <li><strong>D.</strong> Đúng. Vỏ rỗng luôn chắn điện trường ngoài lọt vào trong (dù không nối đất); muốn chắn điện trường của điện tích đặt trong khoang lọt ra ngoài thì phải nối đất vỏ để trung hòa điện tích mặt ngoài.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="31" data-ans="B">
+    <div class="q-text"><strong>Câu 31.</strong> Đặt điện tích điểm $+q$ ($q > 0$) vào trong khoang rỗng của vỏ cầu kim loại rỗng trung hòa, cô lập sao cho $+q$ nằm <strong>lệch tâm</strong>. Khi cân bằng tĩnh điện:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">mặt trong tích điện $-q$ phân bố không đều, mặt ngoài tích điện $+q$ phân bố không đều.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">mặt trong tích điện $-q$ phân bố không đều, mặt ngoài tích điện $+q$ phân bố đều.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">mặt trong tích điện $-q$ phân bố không đều, mặt ngoài trung hòa về điện.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">mặt trong tích điện $-q$ phân bố đều, mặt ngoài tích điện $+q$ phân bố đều.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Thành vỏ kim loại ($E = 0$) ngăn cách hoàn toàn tương tác giữa khoang trong và mặt ngoài; điện tích $+q$ trên mặt ngoài chỉ phụ thuộc hình dạng mặt cầu nên phân bố đều.</li>
+        <li><strong>B.</strong> Đúng. Do điện hưởng toàn phần, mặt trong có $-q$ phân bố không đều (tập trung phía gần $+q$), còn mặt ngoài hình cầu có $+q$ phân bố hoàn toàn đều.</li>
+        <li><strong>C.</strong> Sai. Vỏ cầu cô lập ban đầu trung hòa nên khi mặt trong mang $-q$ thì mặt ngoài phải mang $+q$ để bảo toàn điện tích.</li>
+        <li><strong>D.</strong> Sai. Vì $+q$ đặt lệch tâm nên điện tích cảm ứng $-q$ trên mặt trong tập trung dày hơn ở phía gần $+q$ (phân bố không đều).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="32" data-ans="B">
+    <div class="q-text"><strong>Câu 32.</strong> Đặt vật dẫn (1) tích điện $+Q$ gần vật dẫn (2) cô lập trung hòa (điện hưởng một phần), xuất hiện điện tích cảm ứng cực đại độ lớn $Q'_1$. Đưa vật (1) vào trong khoang rỗng vật dẫn (3) cô lập trung hòa (điện hưởng toàn phần), mặt trong vật (3) có điện tích cảm ứng độ lớn $Q'_2$. Ta luôn có:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$Q'_1 > Q$ và $Q'_2 = Q$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$Q'_1 < Q$ và $Q'_2 = Q$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$Q'_1 < Q$ và $Q'_2 < Q$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$Q'_1 = Q$ và $Q'_2 = Q$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Trong điện hưởng một phần, chỉ một phần đường sức xuất phát từ vật (1) kết thúc trên vật (2) nên $Q'_1 < Q$. Trong điện hưởng toàn phần, mọi đường sức từ vật (1) đều kết thúc trên mặt trong vật (3); áp dụng định lý Gauss trong thành kim loại ($E = 0$) cho $Q + (-Q'_2) = 0 \Rightarrow Q'_2 = Q$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="33" data-ans="D">
+    <div class="q-text"><strong>Câu 33.</strong> Hai quả cầu dẫn điện bán kính $R_1 < R_2$ đặt rất xa nhau, nối bằng dây dẫn mảnh rồi truyền điện tích $Q > 0$. Khi cân bằng tĩnh điện, so sánh điện thế ($V_1, V_2$), điện tích ($Q_1, Q_2$) và điện trường sát bề mặt ($E_1, E_2$) hai quả cầu:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$V_1 = V_2$, $Q_1 = Q_2$, và $E_1 = E_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$V_1 = V_2$, $Q_1 > Q_2$, và $E_1 < E_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$V_1 > V_2$, $Q_1 < Q_2$, và $E_1 > E_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$V_1 = V_2$, $Q_1 < Q_2$, và $E_1 > E_2$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Nối dây dẫn nên $V_1 = V_2$. Vì $V = \dfrac{Q}{4\pi\varepsilon_0 R}$ nên $Q \propto R \Rightarrow Q_1 < Q_2$. Điện trường sát mặt $E = \dfrac{Q}{4\pi\varepsilon_0 R^2} = \dfrac{V}{R} \propto \dfrac{1}{R} \Rightarrow E_1 > E_2$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="34" data-ans="C">
+    <div class="q-text"><strong>Câu 34.</strong> Một vỏ cầu kim loại rỗng có lỗ nhỏ trên thành, mang điện tích dương rất lớn $+Q_0$. Đưa quả cầu kim loại nhỏ mang điện tích $+q$ ($0 < q \ll Q_0$) luồn qua lỗ chạm vào <strong>mặt trong</strong> vỏ cầu. Hiện tượng xảy ra là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">điện tích từ vỏ cầu chạy sang quả cầu nhỏ đến khi cùng mật độ điện mặt.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">không có sự trao đổi điện tích nào giữa hai quả cầu khi tiếp xúc.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">toàn bộ điện tích $+q$ trên quả cầu nhỏ truyền hết sang mặt ngoài vỏ cầu.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">một nửa điện tích $+q$ truyền sang vỏ cầu, nửa còn lại giữ trên quả cầu nhỏ.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Khi chạm nhau, quả cầu nhỏ trở thành phần bên trong của hệ vật dẫn kín nên không thể giữ điện tích dư.</li>
+        <li><strong>B.</strong> Sai. Trước khi chạm, điện thế quả cầu nhỏ luôn cao hơn điện thế vỏ cầu ($V_{\text{nhỏ}} = V_{\text{vỏ}} + \Delta V > V_{\text{vỏ}}$) dù $q \ll Q_0$, nên điện tích dương vẫn dịch chuyển từ quả cầu nhỏ ra vỏ.</li>
+        <li><strong>C.</strong> Đúng. Khi tiếp xúc mặt trong, hai vật tạo thành một vật dẫn duy nhất; khi cân bằng tĩnh điện, điện tích dư chỉ phân bố trên bề mặt ngoài nên toàn bộ $+q$ chuyển hết ra mặt ngoài vỏ cầu (nguyên lý máy phát Van de Graaff).</li>
+        <li><strong>D.</strong> Sai. Toàn bộ $+q$ truyền ra mặt ngoài, quả cầu nhỏ trở nên hoàn toàn trung hòa điện.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="35" data-ans="C">
+    <div class="q-text"><strong>Câu 35.</strong> Đặt một quả cầu kim loại nối đất gần thanh thủy tinh tích điện dương $+Q$ (không chạm). Sau khi cân bằng tĩnh điện, người ta <strong>đưa thanh thủy tinh ra xa trước</strong> rồi mới <strong>ngắt dây nối đất</strong>. Cuối cùng quả cầu sẽ:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">tích điện dương phân bố đều trên bề mặt.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">tích điện âm một nửa và dương nửa còn lại.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">trung hòa hoàn toàn về điện ($q = 0$).</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">tích điện âm phân bố đều trên bề mặt.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Khi thanh $+Q$ ở gần, quả cầu nối đất có $V = 0$ và tích điện âm ($q < 0$). Nếu đưa $+Q$ ra xa trước trong khi vẫn nối đất, các electron dư tự thoát hết xuống đất để giữ $V = 0$, nên quả cầu trở lại trung hòa; ngắt dây nối đất sau đó giữ nguyên trạng thái $q = 0$. (Muốn quả cầu tích điện âm phải ngắt dây nối đất trước khi đưa $+Q$ ra xa).</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="36" data-ans="D">
+    <div class="q-text"><strong>Câu 36.</strong> Một tụ điện phẳng không khí đã tích điện rồi <strong>ngắt khỏi nguồn</strong> (cô lập). Nếu kéo hai bản tụ ra xa nhau theo phương pháp tuyến từ khoảng cách $d$ lên $2d$ (bỏ qua hiệu ứng mép) thì:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">cường độ điện trường $E$ giảm $2$ lần, mật độ năng lượng $w$ và năng lượng tụ giảm $2$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">hiệu điện thế $U$ và năng lượng tụ không đổi, cường độ điện trường $E$ giảm $2$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">cường độ điện trường $E$ tăng $2$ lần, hiệu điện thế $U$ tăng $4$ lần, năng lượng tăng $4$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">cường độ điện trường $E$ và mật độ năng lượng $w$ không đổi, năng lượng tụ tăng $2$ lần.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Tụ cô lập nên $Q = \text{const}$ và mật độ điện mặt $\sigma = Q/S$ không đổi. Do đó $E = \dfrac{\sigma}{\varepsilon_0}$ không đổi và mật độ năng lượng $w = \dfrac{1}{2}\varepsilon_0 E^2$ không đổi. Vì thể tích vùng điện trường tăng $2$ lần ($V = Sd \to 2Sd$), tổng năng lượng $W = wV = \dfrac{Q^2}{2C}$ tăng $2$ lần (do ngoại lực sinh công thắng lực hút hai bản).</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="37" data-ans="D">
+    <div class="q-text"><strong>Câu 37.</strong> Một tụ điện phẳng không khí được <strong>nối thường xuyên</strong> với nguồn hiệu điện thế không đổi $U$. Khi đưa tấm điện môi đồng chất hằng số $\varepsilon > 1$ vào lấp đầy khe tụ:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">cường độ điện trường $E$ không đổi, cảm ứng điện $D$ không đổi, năng lượng tụ không đổi.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">cường độ điện trường $E$ giảm $\varepsilon$ lần, cảm ứng điện $D$ không đổi, năng lượng tụ giảm $\varepsilon$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">cường độ điện trường $E$ tăng $\varepsilon$ lần, cảm ứng điện $D$ tăng $\varepsilon$ lần, năng lượng tụ tăng $\varepsilon^2$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">cường độ điện trường $E$ không đổi, cảm ứng điện $D$ tăng $\varepsilon$ lần, năng lượng tụ tăng $\varepsilon$ lần.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Tụ nối nguồn nên $U = \text{const} \Rightarrow E = U/d$ không đổi. Khi đưa điện môi $\varepsilon$ vào, $C = \varepsilon C_0$ tăng $\varepsilon$ lần nên $D = \varepsilon_0 \varepsilon E$ tăng $\varepsilon$ lần, điện tích $Q = CU$ tăng $\varepsilon$ lần và năng lượng $W = \dfrac{1}{2}CU^2$ tăng $\varepsilon$ lần.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="38" data-ans="C">
+    <div class="q-text"><strong>Câu 38.</strong> Một tụ điện phẳng không khí khoảng cách hai bản là $d$, tích điện rồi <strong>ngắt khỏi nguồn</strong>. Đưa vào giữa hai bản một tấm kim loại trung hòa phẳng, song song hai bản có bề dày $b < d$ (không chạm bản tụ). Khi đó hiệu điện thế $U$ giữa hai bản tụ:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">giữ nguyên không đổi bất kể vị trí đặt tấm kim loại trong khe tụ.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">giảm đi và đạt giá trị nhỏ nhất khi đặt tấm kim loại đúng chính giữa hai bản.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">giảm đi và không phụ thuộc vào vị trí đặt tấm kim loại trong khe tụ.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">tăng lên và phụ thuộc vào vị trí đặt tấm kim loại trong khe tụ.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Bên trong tấm kim loại $E = 0$, nên điện trường chỉ tồn tại trong hai khe không khí có tổng bề dày $d - b$. Điện dung mới $C' = \dfrac{\varepsilon_0 S}{d - b} > C_0$ (độc lập vị trí tấm kim loại). Vì $Q = \text{const}$ nên $U' = \dfrac{Q}{C'} < U_0$ (giảm đi và không phụ thuộc vị trí đặt tấm).</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="39" data-ans="C">
+    <div class="q-text"><strong>Câu 39.</strong> Một tụ điện phẳng không khí diện tích bản $S$, tích điện $\pm Q$ và có cường độ điện trường giữa hai bản là $E$. Độ lớn lực hút tĩnh điện giữa hai bản tụ bằng:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$F = \dfrac{1}{4}QE$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$F = QE$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$F = \dfrac{1}{2}QE$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$F = 2QE$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Điện trường tổng $E = \dfrac{\sigma}{\varepsilon_0}$ giữa hai bản gồm hai phần bằng nhau do bản dương ($E_+ = E/2$) và bản âm ($E_- = E/2$) tạo ra. Bản dương chỉ chịu lực do điện trường của bản âm tác dụng lên nó: $F = Q E_- = \dfrac{1}{2}QE$. (Hoặc tính qua công ảo $F = \left|\dfrac{dW}{dx}\right|_Q = \dfrac{Q^2}{2\varepsilon_0 S} = \dfrac{1}{2}QE$).</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="40" data-ans="A">
+    <div class="q-text"><strong>Câu 40.</strong> Tụ $C_1$ đã tích điện đến hiệu điện thế $U_1 > 0$, tụ $C_2$ ban đầu chưa tích điện. Nối song song hai tụ này bằng dây dẫn có điện trở thuần. So sánh tổng năng lượng điện trường sau cân bằng $W_{\text{sau}}$ với năng lượng ban đầu $W_{\text{đầu}}$ của $C_1$:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$W_{\text{sau}} < W_{\text{đầu}}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$W_{\text{sau}} > W_{\text{đầu}}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$W_{\text{sau}} = 0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$W_{\text{sau}} = W_{\text{đầu}}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Bảo toàn điện tích cho $Q = C_1 U_1 = (C_1 + C_2)U \Rightarrow W_{\text{sau}} = \dfrac{Q^2}{2(C_1 + C_2)} < \dfrac{Q^2}{2C_1} = W_{\text{đầu}}$. Phần năng lượng chênh lệch $\Delta W = W_{\text{đầu}} - W_{\text{sau}} > 0$ chuyển hóa thành nhiệt tỏa ra trên dây nối và bức xạ điện từ.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="41" data-ans="C">
+    <div class="q-text"><strong>Câu 41.</strong> Xét năng lượng trường tĩnh điện và mật độ năng lượng $w$, phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Với quả cầu kim loại cô lập bán kính $R$, miền $r < R$ và miền $r > R$ đóng góp hai phần năng lượng bằng nhau.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Mật độ năng lượng trong điện môi tính bởi $w = \dfrac{1}{2}\varepsilon_0(\varepsilon - 1)E^2$ nên bằng $0$ trong chân không.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Mật độ năng lượng điện trường là $w = \dfrac{1}{2}\vec{E}\cdot\vec{D}$; với quả cầu kim loại cô lập, năng lượng chỉ phân bố ở miền $r > R$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Năng lượng trường tĩnh điện tập trung tại vị trí các điện tích tự do, bằng $0$ trong chân không.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Miền bên trong quả cầu kim loại có $E = 0$ nên đóng góp bằng $0$.</li>
+        <li><strong>B.</strong> Sai. Công thức đúng là $w = \dfrac{1}{2}\varepsilon_0\varepsilon E^2$; trong chân không ($\varepsilon = 1$) thì $w = \dfrac{1}{2}\varepsilon_0 E^2 \neq 0$.</li>
+        <li><strong>C.</strong> Đúng. Mật độ năng lượng $w = \dfrac{1}{2}\vec{E}\cdot\vec{D} = \dfrac{1}{2}\varepsilon_0\varepsilon E^2$. Trong lòng quả cầu kim loại ($r < R$) có $E = 0 \Rightarrow w = 0$, nên toàn bộ năng lượng chỉ phân bố ở vùng không gian bên ngoài ($r > R$).</li>
+        <li><strong>D.</strong> Sai. Năng lượng trường tĩnh điện định xứ trong không gian nơi có điện trường (kể cả trong chân không với $w = \dfrac{1}{2}\varepsilon_0 E^2$).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="42" data-ans="A">
+    <div class="q-text"><strong>Câu 42.</strong> Hai tụ phẳng có cùng bề dày $d$ và cùng chất điện môi (cùng điện áp đánh thủng $U_{\text{gh}}$) nhưng diện tích bản khác nhau sao cho $C_1 < C_2$. Ghép nối tiếp hai tụ rồi tăng dần hiệu điện thế $U$ đặt vào bộ tụ. Hiện tượng nào xảy ra?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Tụ $C_1$ bị đánh thủng trước tụ $C_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Tụ $C_2$ bị đánh thủng trước tụ $C_1$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Hai tụ bị đánh thủng đồng thời cùng một lúc.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Không xác định được nếu chưa biết giá trị $d$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Khi ghép nối tiếp, hai tụ có cùng điện tích $Q = C_1 U_1 = C_2 U_2$. Vì $C_1 < C_2$ nên $U_1 > U_2$. Khi tăng $U$, hiệu điện thế $U_1$ đạt tới $U_{\text{gh}}$ trước nên tụ $C_1$ bị đánh thủng trước.</div>
+    </div>
+  </div>
+<div class="section-title">PHẦN III. CHƯƠNG 8: TRƯỜNG TĨNH TỪ TRONG CHÂN KHÔNG (Câu 43 – Câu 64)</div>
+  <div class="question-block" data-q="43" data-ans="C">
+    <div class="q-text"><strong>Câu 43.</strong> Trong hệ đơn vị chuẩn SI, phát biểu nào sau đây về đơn vị của các đại lượng từ trường là <strong>sai</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Độ từ thẩm chân không $\mu_0$ có đơn vị là $\text{T}\cdot\text{m/A}$ (hoặc $\text{H/m}$).</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Cảm ứng từ $B$ đo bằng $\text{T}$ và cường độ từ trường $H$ đo bằng $\text{A/m}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Momen lưỡng cực từ $p_m$ và độ từ thẩm $\mu_0$ cùng có đơn vị $\text{T}\cdot\text{m/A}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Momen lưỡng cực từ $p_m$ có thể đo bằng $\text{A}\cdot\text{m}^2$ hoặc $\text{J/T}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Đúng (không chọn). Từ $B = \mu_0 H$ suy ra $[\mu_0] = \text{T}/(\text{A/m}) = \text{T}\cdot\text{m/A} = \text{H/m}$.</li>
+        <li><strong>B.</strong> Đúng (không chọn). Đơn vị chuẩn SI của $B$ là Tesla ($\text{T}$), của $H$ là Ampe trên mét ($\text{A/m}$).</li>
+        <li><strong>C.</strong> Sai (đáp án cần chọn). $p_m$ có đơn vị $\text{A}\cdot\text{m}^2$, hoàn toàn khác đơn vị $\text{T}\cdot\text{m/A}$ của $\mu_0$.</li>
+        <li><strong>D.</strong> Đúng (không chọn). Từ $p_m = IS$ có đơn vị $\text{A}\cdot\text{m}^2$; từ $U_m = -p_m B\cos\theta$ có đơn vị $\text{J/T}$.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="44" data-ans="B">
+    <div class="q-text"><strong>Câu 44.</strong> Theo định luật Biot – Savart – Laplace $d\vec{B} = \dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec{l}\times\vec{r}}{r^3}$ cho phần tử dòng điện $I\,d\vec{l}$ gây ra tại điểm $M$ cách nó đoạn $r$, phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Cảm ứng từ tổng hợp của cả mạch kín luôn bằng tổng đại số các độ lớn $dB$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$d\vec{B}$ vuông góc mặt phẳng chứa $d\vec{l}$ và $\vec{r}$, và bằng $\vec{0}$ trên đường thẳng chứa $d\vec{l}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Vectơ $d\vec{B}$ luôn hướng dọc theo đường thẳng nối phần tử dòng điện tới điểm $M$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Độ lớn $dB$ đạt cực đại trên đường thẳng chứa phần tử dòng điện $I\,d\vec{l}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Phải áp dụng nguyên lý chồng chất vectơ $\vec{B} = \int d\vec{B}$, không cộng đại số độ lớn trừ khi mọi $d\vec{B}$ cùng phương cùng chiều.</li>
+        <li><strong>B.</strong> Đúng. Theo tính chất tích có hướng $d\vec{l}\times\vec{r}$, vectơ $d\vec{B}$ vuông góc mặt phẳng $(d\vec{l}, \vec{r})$ và có độ lớn $dB = \dfrac{\mu_0 I\,dl\sin\theta}{4\pi r^2}$; trên đường thẳng chứa $d\vec{l}$ thì $\sin\theta = 0 \Rightarrow d\vec{B} = \vec{0}$.</li>
+        <li><strong>C.</strong> Sai. $d\vec{B}$ vuông góc với $\vec{r}$, không hướng dọc theo $\vec{r}$.</li>
+        <li><strong>D.</strong> Sai. Trên đường thẳng chứa $d\vec{l}$ thì $dB = 0$; $dB$ cực đại khi $\vec{r} \perp d\vec{l}$ ($\theta = 90^\circ$).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="45" data-ans="B">
+    <div class="q-text"><strong>Câu 45.</strong> Một đoạn dây thẳng hữu hạn $AB$ mang dòng điện $I$. Điểm $M$ cách đường thẳng $AB$ đoạn $d$ sao cho hình chiếu $H$ của $M$ lên đường thẳng $AB$ nằm <strong>ngoài</strong> đoạn $AB$ (gần $A$ hơn $B$). Đặt $\theta_1 = \widehat{AMH}$, $\theta_2 = \widehat{BMH}$ ($0 < \theta_1 < \theta_2 < \pi/2$). Độ lớn cảm ứng từ tại $M$ là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$B = \dfrac{\mu_0 I}{4\pi d}(\sin\theta_2 + \sin\theta_1)$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$B = \dfrac{\mu_0 I}{4\pi d}(\sin\theta_2 - \sin\theta_1)$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$B = \dfrac{\mu_0 I}{2\pi d}(\sin\theta_2 - \sin\theta_1)$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$B = \dfrac{\mu_0 I}{4\pi d}(\cos\theta_1 + \cos\theta_2)$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Với công thức $B = \dfrac{\mu_0 I}{4\pi d}(\sin\alpha_2 - \sin\alpha_1)$ tính từ đường vuông góc $MH$: khi $H$ nằm ngoài đoạn $AB$, hai đầu $A, B$ nằm cùng một phía so với $H$ nên góc lấy cùng dấu ($\alpha_1 = +\theta_1, \alpha_2 = +\theta_2$), cho $B = \dfrac{\mu_0 I}{4\pi d}(\sin\theta_2 - \sin\theta_1)$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="46" data-ans="A">
+    <div class="q-text"><strong>Câu 46.</strong> Một dây dẫn thẳng dài vô hạn mang dòng điện $I$ được uốn gập góc vuông tại $O$ thành hai nhánh bán vô hạn $Ox$ và $Oy$. Độ lớn cảm ứng từ tại điểm $M$ nằm trên phần kéo dài của nhánh $Ox$, cách $O$ một khoảng $r$, bằng:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$\dfrac{\mu_0 I}{4\pi r}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$\dfrac{\mu_0 I\sqrt{2}}{4\pi r}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$\dfrac{\mu_0 I}{2\pi r}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Điểm $M$ nằm trên đường thẳng chứa nhánh $Ox$ nên nhánh $Ox$ gây ra $B_x = 0$. Nhánh $Oy$ là dây bán vô hạn có đầu mút $O$ là chân đường vuông góc hạ từ $M$ ($\theta_1 = 0, \theta_2 = \pi/2$), nên $B = B_y = \dfrac{\mu_0 I}{4\pi r}(\sin\frac{\pi}{2} - \sin 0) = \dfrac{\mu_0 I}{4\pi r}$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="47" data-ans="B">
+    <div class="q-text"><strong>Câu 47.</strong> Một dây dẫn thẳng dài vô hạn mang dòng điện $I$, ở đoạn giữa uốn thành một vòng tròn khép kín bán kính $R$ nằm cùng mặt phẳng và tiếp xúc với nhánh thẳng tại một điểm. Độ lớn cảm ứng từ tổng hợp tại tâm $O$ vòng tròn bằng:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$\dfrac{\mu_0 I}{2R}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$\dfrac{\mu_0 I}{2R}\left(1 \pm \dfrac{1}{\pi}\right)$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$\dfrac{\mu_0 I}{2\pi R}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$\dfrac{\mu_0 I}{2R}\left(1 \pm \dfrac{1}{2\pi}\right)$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Vòng tròn gây ra $B_{\text{tròn}} = \dfrac{\mu_0 I}{2R}$; dây thẳng dài vô hạn cách tâm $O$ khoảng $R$ gây ra $B_{\text{thẳng}} = \dfrac{\mu_0 I}{2\pi R}$. Hai vectơ cùng phương (cùng chiều hoặc ngược chiều tùy cách uốn vòng) nên $B = B_{\text{tròn}} \pm B_{\text{thẳng}} = \dfrac{\mu_0 I}{2R}\left(1 \pm \dfrac{1}{\pi}\right)$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="48" data-ans="B">
+    <div class="q-text"><strong>Câu 48.</strong> Từ hai sợi dây mảnh có cùng chiều dài $L$, uốn thành khung (1) hình tròn 1 vòng và khung (2) hình vuông 1 vòng rồi cho cùng dòng điện $I$ chạy qua. So sánh cảm ứng từ tại tâm ($B_1, B_2$) và tỉ số momen từ ($p_{m1}/p_{m2}$) của hai khung:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$B_1 < B_2$ và $\dfrac{p_{m1}}{p_{m2}} = \dfrac{\pi}{4}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$B_1 < B_2$ và $\dfrac{p_{m1}}{p_{m2}} = \dfrac{4}{\pi}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$B_1 > B_2$ và $\dfrac{p_{m1}}{p_{m2}} = \dfrac{4}{\pi}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$B_1 > B_2$ và $\dfrac{p_{m1}}{p_{m2}} = \dfrac{\pi}{4}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Khung tròn có $R = \dfrac{L}{2\pi} \Rightarrow B_1 = \dfrac{\mu_0 I}{2R} = \pi\dfrac{\mu_0 I}{L} \approx 3{,}14\dfrac{\mu_0 I}{L}$ và $S_1 = \dfrac{L^2}{4\pi}$. Khung vuông có cạnh $a = \dfrac{L}{4}$, khoảng cách tâm đến cạnh $d = \dfrac{L}{8} \Rightarrow B_2 = 4\cdot\dfrac{\mu_0 I}{4\pi(L/8)}(\sin 45^\circ + \sin 45^\circ) = \dfrac{8\sqrt{2}}{\pi}\dfrac{\mu_0 I}{L} \approx 3{,}60\dfrac{\mu_0 I}{L}$ và $S_2 = \dfrac{L^2}{16}$. Suy ra $B_1 < B_2$ và $\dfrac{p_{m1}}{p_{m2}} = \dfrac{S_1}{S_2} = \dfrac{4}{\pi}$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="49" data-ans="A">
+    <div class="q-text"><strong>Câu 49.</strong> Một khung dây hình vuông $ABCD$ cạnh $a$ làm bằng dây đồng chất, tiết diện đều. Dòng điện không đổi $I$ đi vào tại đỉnh $A$ và đi ra tại đỉnh đối diện $C$ theo hai dây thẳng có phương đi qua tâm $O$. Độ lớn cảm ứng từ tại tâm $O$ bằng:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$\dfrac{\mu_0 I\sqrt{2}}{\pi a}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$\dfrac{2\mu_0 I\sqrt{2}}{\pi a}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$\dfrac{\mu_0 I}{2\pi a}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Hai dây thẳng nối vào $A$ và ra $C$ có đường kéo dài đi qua $O$ nên gây $B = 0$ tại $O$. Do đối xứng, dòng $I$ chia đều thành $I/2$ theo nhánh $ABC$ và $I/2$ theo nhánh $ADC$; hai nhánh này gây tại $O$ hai vectơ cảm ứng từ bằng nhau về độ lớn và ngược chiều nhau nên tổng hợp $B_O = 0$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="50" data-ans="B">
+    <div class="q-text"><strong>Câu 50.</strong> Hai dây dẫn thẳng dài vô hạn đặt song song cách nhau khoảng $d$, mang hai dòng điện không đổi $I_1 < I_2$ chạy <strong>ngược chiều nhau</strong>. Các điểm trong mặt phẳng hai dây có cảm ứng từ tổng hợp $\vec{B} = \vec{0}$ nằm:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">trong khoảng giữa hai dây, gần dây $I_1$ hơn.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">bên ngoài khoảng giữa hai dây, về phía dây $I_1$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">bên ngoài khoảng giữa hai dây, về phía dây $I_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">trong khoảng giữa hai dây, gần dây $I_2$ hơn.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Hai dòng điện ngược chiều gây ra hai vectơ $\vec{B}_1, \vec{B}_2$ cùng chiều ở khoảng giữa hai dây và ngược chiều ở hai miền ngoài. Để $B_1 = B_2 \Leftrightarrow \dfrac{I_1}{r_1} = \dfrac{I_2}{r_2}$ với $I_1 < I_2$ thì phải có $r_1 < r_2$, tức điểm nằm bên ngoài về phía dây có dòng nhỏ hơn ($I_1$).</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="51" data-ans="B">
+    <div class="q-text"><strong>Câu 51.</strong> Hai mặt phẳng dẫn điện rộng vô hạn đặt song song nhau, mang các dòng điện mặt phân bố đều cùng mật độ dòng dài $i$ ($\text{A/m}$) chạy <strong>ngược chiều nhau</strong>. Độ lớn cảm ứng từ giữa hai mặt phẳng ($B_{\text{giữa}}$) và bên ngoài ($B_{\text{ngoài}}$) lần lượt bằng:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">$B_{\text{giữa}} = \dfrac{1}{2}\mu_0 i$ và $B_{\text{ngoài}} = \dfrac{1}{2}\mu_0 i$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">$B_{\text{giữa}} = \mu_0 i$ và $B_{\text{ngoài}} = 0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">$B_{\text{giữa}} = 0$ và $B_{\text{ngoài}} = \mu_0 i$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">$B_{\text{giữa}} = 2\mu_0 i$ và $B_{\text{ngoài}} = 0$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Mỗi mặt phẳng dòng điện vô hạn tạo từ trường đều song song mặt phẳng có độ lớn $B_1 = B_2 = \dfrac{1}{2}\mu_0 i$ (đổi chiều qua mặt phẳng). Khi hai dòng ngược chiều: ở vùng giữa hai vectơ cùng chiều nên $B_{\text{giữa}} = \mu_0 i$; ở vùng ngoài hai vectơ ngược chiều nên $B_{\text{ngoài}} = 0$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="52" data-ans="A">
+    <div class="q-text"><strong>Câu 52.</strong> Từ định lý Gauss đối với từ trường $\oint_S \vec{B}\cdot d\vec{S} = 0$, phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Trong tự nhiên không tồn tại từ tích đơn cực cô lập và đường sức từ luôn là đường cong kín.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Từ thông gửi qua một mặt cầu kín bao bọc một vòng dây mang dòng điện $I$ bằng $\mu_0 I$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Từ thông gửi qua một diện tích phẳng (mặt hở) bất kỳ đặt trong từ trường đều luôn bằng $0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Đường sức từ xuất phát ở cực Bắc, kết thúc ở cực Nam và không tồn tại bên trong thanh nam châm.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Đúng. $\oint_S \vec{B}\cdot d\vec{S} = 0$ khẳng định không có nguồn/điểm kết thúc độc lập của đường sức từ (không có đơn cực từ), nên đường sức từ luôn khép kín (bên trong nam châm đi từ cực Nam sang cực Bắc).</li>
+        <li><strong>B.</strong> Sai. Từ thông qua mọi mặt kín đều bằng $0$, kể cả khi bao bọc dòng điện hay nam châm.</li>
+        <li><strong>C.</strong> Sai. Định lý Gauss chỉ áp dụng cho mặt kín; từ thông qua mặt hở nói chung khác $0$ ($\Phi_B = BS\cos\theta$).</li>
+        <li><strong>D.</strong> Sai. Đường sức từ đi xuyên qua bên trong thanh nam châm từ cực Nam sang cực Bắc để tạo thành đường cong kín.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="53" data-ans="C">
+    <div class="q-text"><strong>Câu 53.</strong> Một vòng dây tròn bán kính $R$ đặt đồng trục bao bên ngoài một ống dây solenoid rất dài có bán kính tiết diện $r < R$ mang dòng điện không đổi $I$. Thay vòng dây trên bằng vòng tròn đồng trục khác có bán kính $2R$ (giữ nguyên $I$) thì từ thông qua vòng dây:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">tăng lên $2$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">giảm đi $4$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">không thay đổi.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">tăng lên $4$ lần.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Từ trường của solenoid rất dài tập trung đều bên trong lõi tiết diện $\pi r^2$ và bằng $0$ ở bên ngoài solenoid. Do đó từ thông qua vòng dây đồng trục bất kỳ có bán kính $R > r$ luôn bằng $\Phi_B = B\cdot\pi r^2$, không phụ thuộc bán kính vòng dây bên ngoài.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="54" data-ans="A">
+    <div class="q-text"><strong>Câu 54.</strong> Áp dụng định lý Ampère $\oint_C \vec{B}\cdot d\vec{l} = \mu_0 \sum I_{\text{xuyên}}$ cho đường cong kín $C$ nằm trong mặt phẳng vuông góc với hai dây thẳng dài vô hạn: dòng $I_1$ xuyên qua $C$ và dòng $I_2$ nằm ngoài $C$. Khi tăng $I_2$ lên gấp đôi (giữ nguyên $I_1$):</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">vectơ $\vec{B}$ tại từng điểm trên $C$ thay đổi nhưng lưu số $\oint_C \vec{B}\cdot d\vec{l}$ không đổi.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">cả vectơ $\vec{B}$ trên $C$ lẫn lưu số $\oint_C \vec{B}\cdot d\vec{l}$ đều tăng gấp đôi.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">vectơ $\vec{B}$ tại từng điểm trên $C$ không đổi nhưng lưu số $\oint_C \vec{B}\cdot d\vec{l}$ thay đổi.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">cả vectơ $\vec{B}$ trên $C$ lẫn lưu số $\oint_C \vec{B}\cdot d\vec{l}$ đều không thay đổi.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Đúng. $\vec{B}$ là từ trường tổng hợp của cả $I_1$ và $I_2$ nên thay đổi tại từng điểm, nhưng tích phân lưu số dọc toàn vòng kín $C$ vẫn bằng $\mu_0 I_1$ không đổi.</li>
+        <li><strong>B.</strong> Sai. Theo định lý Ampère, lưu số $\oint_C \vec{B}\cdot d\vec{l} = \mu_0 I_1$ chỉ phụ thuộc các dòng xuyên qua diện tích giới hạn bởi $C$, phần đóng góp lưu số của $I_2$ luôn bằng $0$.</li>
+        <li><strong>C.</strong> Sai. Ngược bản chất: $\vec{B}$ cục bộ phụ thuộc cả $I_1$ và $I_2$ nên thay đổi, còn lưu số toàn phần chỉ phụ thuộc $I_1$ nên không đổi.</li>
+        <li><strong>D.</strong> Sai. Dòng $I_2$ vẫn tạo ra từ trường tại các điểm trên $C$, nên khi $I_2$ tăng thì $\vec{B}$ tại từng điểm trên $C$ thay đổi.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="55" data-ans="C">
+    <div class="q-text"><strong>Câu 55.</strong> Cấu hình dòng điện nào sau đây <strong>không thể</strong> dùng trực tiếp định lý Ampère để tính biểu thức giải tích của cảm ứng từ $\vec{B}$?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Bên trong lõi một ống dây hình xuyến (toroid) quấn đều.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Bên trong một ống dây solenoid thẳng dài vô hạn.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Tại một điểm nằm trên trục của một vòng dây tròn đơn lẻ bán kính $R$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Bên trong và bên ngoài dây dẫn trụ thẳng dài vô hạn có dòng đối xứng trục.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Dùng được (không chọn). Có đối xứng quay quanh trục toroid, chọn đường Ampère là đường tròn nằm trong lõi.</li>
+        <li><strong>B.</strong> Dùng được (không chọn). Chọn đường Ampère hình chữ nhật có một cạnh dọc trục bên trong solenoid.</li>
+        <li><strong>C.</strong> Không dùng trực tiếp được (đáp án cần chọn). Vòng dây tròn đơn lẻ không có tính đối xứng đủ để đưa $B$ ra ngoài dấu tích phân đường kín Ampère; phải tính bằng định luật Biot – Savart.</li>
+        <li><strong>D.</strong> Dùng được (không chọn). Có đối xứng trụ, chọn đường Ampère là đường tròn đồng tâm vuông góc trục dây.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="56" data-ans="C">
+    <div class="q-text"><strong>Câu 56.</strong> Một ống dây solenoid thẳng rất dài gồm $N$ vòng dây, chiều dài $l$, bán kính $R$, mang dòng điện không đổi $I$. Nếu kéo giãn đều ống dây để chiều dài tăng lên $2l$ và bán kính tăng lên $2R$ (giữ nguyên $N$ và $I$), độ lớn cảm ứng từ bên trong ống dây sẽ:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">không thay đổi.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">giảm đi $4$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">giảm đi $2$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">giảm đi $8$ lần.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Cảm ứng từ bên trong solenoid rất dài là $B = \mu_0 \dfrac{N}{l}I$, hoàn toàn không phụ thuộc vào bán kính tiết diện $R$. Khi $l$ tăng $2$ lần và giữ nguyên $N, I$ thì $B$ giảm đi $2$ lần.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="57" data-ans="D">
+    <div class="q-text"><strong>Câu 57.</strong> Xét một ống dây hình xuyến (toroid) quấn đều $N$ vòng, mang dòng điện không đổi $I$, bán kính trong $R_1$ và bán kính ngoài $R_2$. Phân bố độ lớn cảm ứng từ $B(r)$ của ống dây hình xuyến có đặc điểm:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">bằng $0$ bên trong lõi hình xuyến và khác $0$ tại lỗ rỗng trung tâm ($r < R_1$).</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">đều bên trong lõi với $B = \dfrac{\mu_0 NI}{2\pi R_1}$, và bằng $0$ ở bên ngoài.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">tăng tỉ lệ thuận với $r$ từ mép trong $R_1$ ra mép ngoài $R_2$, và bằng $0$ khi $r > R_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">giảm tỉ lệ nghịch với $r$ bên trong lõi ($R_1 < r < R_2$), và bằng $0$ ở cả $r < R_1$ lẫn $r > R_2$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Ở lỗ rỗng trung tâm ($r < R_1$) không có dòng xuyên qua nên $B = 0$, còn trong lõi $B \neq 0$.</li>
+        <li><strong>B.</strong> Sai. Từ trường trong lõi toroid không đều mà biến thiên theo khoảng cách $r$ tính từ trục đối xứng.</li>
+        <li><strong>C.</strong> Sai. $B$ tỉ lệ nghịch với $r$, tức lớn nhất ở mép trong $R_1$ và nhỏ nhất ở mép ngoài $R_2$.</li>
+        <li><strong>D.</strong> Đúng. Định lý Ampère cho đường tròn bán kính $r$: khi $R_1 < r < R_2$ có $B(2\pi r) = \mu_0 NI \Rightarrow B = \dfrac{\mu_0 NI}{2\pi r} \propto 1/r$; khi $r < R_1$ (không có dòng xuyên qua) và $r > R_2$ (tổng dòng vào và ra triệt tiêu nhau) đều cho $B = 0$.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="58" data-ans="C">
+    <div class="q-text"><strong>Câu 58.</strong> So sánh độ lớn cảm ứng từ $B(r)$ của hai dây dẫn thẳng dài vô hạn mang dòng $I$ phân bố đều trên tiết diện kim loại: (1) dây trụ đặc bán kính $R$; (2) ống trụ rỗng thành dày bán kính trong $a$, bán kính ngoài $b$. Kết luận <strong>đúng</strong> là:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Dây (1): $B = 0$ khi $r < R$, $B \propto 1/r$ khi $r > R$; Ống (2): $B \propto r$ khi $r < a$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Cả dây (1) và ống (2) đều có cảm ứng từ bằng hằng số khác $0$ trong miền $r < a$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Dây (1): $B \propto r$ khi $r \le R$, $B \propto 1/r$ khi $r > R$; Ống (2): $B = 0$ khi $r < a$ và $B = \dfrac{\mu_0 I}{2\pi r}$ khi $r > b$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Dây (1): $B \propto r$ khi $r \le R$, $B \propto 1/r^2$ khi $r > R$; Ống (2): $B = 0$ cả khi $r < a$ và $r > b$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Theo định lý Ampère: với dây trụ đặc bán kính $R$, bên trong ($r \le R$) có $I_{\text{xuyên}} = I\dfrac{r^2}{R^2} \Rightarrow B = \dfrac{\mu_0 I r}{2\pi R^2} \propto r$, bên ngoài ($r > R$) có $B = \dfrac{\mu_0 I}{2\pi r} \propto 1/r$. Với ống trụ rỗng: trong lỗ rỗng ($r < a$) không có dòng nên $B = 0$, bên ngoài ($r > b$) toàn bộ dòng $I$ xuyên qua nên $B = \dfrac{\mu_0 I}{2\pi r}$.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="59" data-ans="A">
+    <div class="q-text"><strong>Câu 59.</strong> Đặt hai vật dẫn mang dòng $I$ trong <strong>từ trường đều</strong> $\vec{B}$: vật (1) là nửa đường tròn cứng bán kính $R$ nằm trong mặt phẳng vuông góc $\vec{B}$; vật (2) là khung dây kín gấp khúc bất kỳ. Kết luận nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Độ lớn lực từ lên (1) là $2IRB$; tổng lực từ lên (2) luôn bằng $\vec{0}$ nhưng momen lực từ có thể khác $\vec{0}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Độ lớn lực từ lên (1) là $\pi IRB$; cả tổng lực từ lẫn momen lực từ lên (2) đều luôn bằng $\vec{0}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Độ lớn lực từ lên (1) là $2IRB$; tổng lực từ lên khung kín (2) luôn khác $\vec{0}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Độ lớn lực từ lên (1) bằng $0$; tổng lực từ lên (2) khác $\vec{0}$ nếu khung nghiêng so với $\vec{B}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Đúng. Theo quy tắc dây cung, nửa đường tròn tương đương đoạn thẳng đường kính $2R$ vuông góc $\vec{B}$ nên $F_1 = 2IRB$. Với khung kín, $\vec{F} = \vec{0}$ nhưng momen ngẫu lực $\vec{\tau} = \vec{p}_m \times \vec{B}$ khác $\vec{0}$ khi $\vec{p}_m$ không cùng phương $\vec{B}$.</li>
+        <li><strong>B.</strong> Sai. Lực từ trong từ trường đều chỉ phụ thuộc vectơ nối hai đầu mút $\vec{L}$ (chiều dài đường kính $2R$, không phải độ dài cung $\pi R$); và khung kín vẫn có thể chịu momen ngẫu lực từ.</li>
+        <li><strong>C.</strong> Sai. Mọi khung dây kín trong từ trường đều luôn có tổng hợp lực từ $\vec{F} = I(\oint d\vec{l})\times\vec{B} = \vec{0}$.</li>
+        <li><strong>D.</strong> Sai. Nửa đường tròn có hai đầu mút cách nhau $2R \neq 0$ nên chịu lực $2IRB \neq 0$; còn khung kín có $\oint d\vec{l} = \vec{0}$ nên tổng lực từ luôn bằng $\vec{0}$ dù đặt nghiêng.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="60" data-ans="D">
+    <div class="q-text"><strong>Câu 60.</strong> Xét tương tác từ giữa hai dây dẫn thẳng dài vô hạn đặt song song trong chân không mang hai dòng điện không đổi $I_1 \neq I_2$. Phát biểu nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Hai dây đẩy nhau khi cùng chiều, và dây mang dòng điện lớn hơn chịu lực từ có độ lớn lớn hơn.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Hai dây hút nhau khi ngược chiều, đẩy nhau khi cùng chiều, và lực trên $1\text{ m}$ mỗi dây có độ lớn bằng nhau.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Hai dây hút nhau khi cùng chiều, và dây mang dòng điện nhỏ hơn chịu lực từ có độ lớn lớn hơn.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Hai dây hút nhau khi cùng chiều, đẩy nhau khi ngược chiều, và lực trên $1\text{ m}$ mỗi dây có độ lớn bằng nhau.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: D</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Sai cả chiều tương tác (cùng chiều phải hút nhau) lẫn độ lớn lực giữa hai dây.</li>
+        <li><strong>B.</strong> Sai. Nhầm lẫn quy tắc hút – đẩy của hai dòng điện song song với tương tác của hai điện tích điểm.</li>
+        <li><strong>C.</strong> Sai. $F_{12}$ và $F_{21}$ luôn bằng nhau về độ lớn (đối xứng theo tích $I_1 I_2$).</li>
+        <li><strong>D.</strong> Đúng. Quy tắc bàn tay trái cho thấy hai dòng song song cùng chiều hút nhau, ngược chiều đẩy nhau. Theo định luật III Newton và công thức $\dfrac{F}{l} = \dfrac{\mu_0 I_1 I_2}{2\pi d}$, độ lớn lực trên mỗi mét dây tác dụng lên hai dây luôn bằng nhau kể cả khi $I_1 \neq I_2$.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="61" data-ans="C">
+    <div class="q-text"><strong>Câu 61.</strong> Đặt một khung dây chữ nhật mang dòng điện $I_2$ nằm cùng mặt phẳng với dây dẫn thẳng dài vô hạn mang dòng $I_1$, sao cho hai cạnh khung song song với dây thẳng và cạnh gần dây thẳng nhất có dòng <strong>cùng chiều</strong> $I_1$. Dưới tác dụng lực từ của dây thẳng, khung dây sẽ:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">đứng yên cân bằng tại vị trí ban đầu.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">bị đẩy tịnh tiến ra xa dây dẫn thẳng.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">bị hút tịnh tiến lại gần dây dẫn thẳng.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">chuyển động tịnh tiến song song với dây thẳng.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: C</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Tổng hợp lực chỉ bằng $0$ trong từ trường đều; ở đây từ trường của dây thẳng không đều ($B \propto 1/r$).</li>
+        <li><strong>B.</strong> Sai. Cạnh gần hơn mang dòng cùng chiều $I_1$ chịu lực hút, cạnh xa hơn mang dòng ngược chiều $I_1$ chịu lực đẩy; vì từ trường giảm theo $1/r$ nên lực hút thắng lực đẩy.</li>
+        <li><strong>C.</strong> Đúng. Hai cạnh vuông góc với dây thẳng chịu hai lực trực đối triệt tiêu nhau. Cạnh song song gần dây chịu lực hút lớn hơn lực đẩy lên cạnh song song xa dây, nên hợp lực hút khung lại gần dây thẳng.</li>
+        <li><strong>D.</strong> Sai. Không có thành phần hợp lực nào dọc theo phương dây thẳng.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="62" data-ans="B">
+    <div class="q-text"><strong>Câu 62.</strong> Bắn một hạt mang điện $q \neq 0$ vào từ trường đều $\vec{B}$ với vận tốc đầu $\vec{v}_0$ hợp với $\vec{B}$ góc $\alpha = 60^\circ$ (chỉ chịu tác dụng lực Lorentz). Trong suốt chuyển động:</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">động năng của hạt không đổi và hạt chuyển động thẳng biến đổi đều theo phương $\vec{v}_0$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">công lực Lorentz bằng $0$, động năng không đổi, hạt đi theo đường đinh ốc dọc theo $\vec{B}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">lực Lorentz sinh công dương nếu $q > 0$, hạt chuyển động theo đường parabol.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">hạt chuyển động tròn đều trong mặt phẳng vuông góc $\vec{B}$ với tốc độ không đổi.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai. Lực Lorentz làm đổi hướng vectơ vận tốc liên tục nên quỹ đạo không phải đường thẳng.</li>
+        <li><strong>B.</strong> Đúng. Vì $\vec{F}_B \perp \vec{v}$ nên công $A_B = 0$ và tốc độ $v = v_0$ (động năng) không đổi. Chuyển động tổng hợp từ quay tròn đều (theo $v_\perp$) và thẳng đều (theo $v_\parallel$) tạo thành quỹ đạo đường đinh ốc có trục song song $\vec{B}$.</li>
+        <li><strong>C.</strong> Sai. Lực Lorentz $\vec{F}_B = q(\vec{v}\times\vec{B})$ luôn vuông góc với $\vec{v}$ nên công suất tức thời $\vec{F}_B\cdot\vec{v} = 0$, không bao giờ sinh công.</li>
+        <li><strong>D.</strong> Sai. Hạt chỉ chuyển động tròn đều khi bắn vuông góc với $\vec{B}$ ($\alpha = 90^\circ$); khi $\alpha = 60^\circ$, hạt còn thành phần vận tốc $v_{\parallel} = v_0\cos 60^\circ \neq 0$ dọc theo $\vec{B}$.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="question-block" data-q="63" data-ans="B">
+    <div class="q-text"><strong>Câu 63.</strong> Hai hạt (1) và (2) có cùng độ lớn điện tích $|q_1| = |q_2|$ nhưng khối lượng $m_1 < m_2$, bay vuông góc vào cùng một từ trường đều $\vec{B}$ với cùng vận tốc đầu $\vec{v}_0$ và uốn cong về hai phía ngược nhau. Nhận định nào sau đây <strong>đúng</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Hai hạt trái dấu, có cùng bán kính $R_1 = R_2$ và cùng chu kỳ quay $T_1 = T_2$.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Hai hạt trái dấu, bán kính $R_1 < R_2$; nếu tăng $v_0$ gấp đôi thì $R$ tăng $2$ lần còn chu kỳ $T$ không đổi.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Hai hạt trái dấu, bán kính $R_1 > R_2$; nếu tăng $v_0$ gấp đôi thì cả $R$ và chu kỳ $T$ tăng $2$ lần.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Hai hạt cùng dấu, bán kính $R_1 < R_2$; bán kính quỹ đạo tỉ lệ thuận với $\sqrt{m}$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: B</div>
+      <div class="exp-head">Giải thích:</div>
+      <div class="exp-short">Bay cùng vận tốc $\vec{v}_0$ vào cùng $\vec{B}$ mà lệch về hai phía ngược nhau chứng tỏ $q_1, q_2$ trái dấu. Ta có $R = \dfrac{mv_0}{|q|B} \propto m \Rightarrow R_1 < R_2$. Khi tăng $v_0$ lên $2$ lần thì $R$ tăng $2$ lần, còn chu kỳ quay $T = \dfrac{2\pi m}{|q|B}$ không phụ thuộc vào $v_0$ nên không đổi.</div>
+    </div>
+  </div>
+  <div class="question-block" data-q="64" data-ans="A">
+    <div class="q-text"><strong>Câu 64.</strong> Xét một vòng dây dẫn kín mang dòng điện không đổi $I$, có vectơ momen từ $\vec{p}_m$ đặt trong từ trường đều $\vec{B}$. Phát biểu nào sau đây <strong>sai</strong>?</div>
+    <div class="options">
+      <button type="button" class="opt-btn" data-opt="A"><span class="opt-label">A.</span><span class="opt-text">Khi mặt phẳng vòng dây vuông góc $\vec{B}$, từ thông $\Phi_B$ cực đại và momen ngẫu lực từ cực đại.</span></button>
+      <button type="button" class="opt-btn" data-opt="B"><span class="opt-label">B.</span><span class="opt-text">Khi mặt phẳng vòng dây song song $\vec{B}$, từ thông $\Phi_B = 0$ và momen ngẫu lực từ đạt cực đại.</span></button>
+      <button type="button" class="opt-btn" data-opt="C"><span class="opt-label">C.</span><span class="opt-text">Vòng dây ở trạng thái cân bằng bền khi $\vec{p}_m$ cùng chiều $\vec{B}$ và cân bằng không bền khi ngược chiều $\vec{B}$.</span></button>
+      <button type="button" class="opt-btn" data-opt="D"><span class="opt-label">D.</span><span class="opt-text">Công ngoại lực tối thiểu để quay chậm vòng dây từ vị trí cân bằng bền sang không bền bằng $2p_m B$.</span></button>
+    </div>
+    <div class="explanation">
+      <div class="ans-line">Đáp án đúng: A</div>
+      <div class="exp-head">Giải thích:</div>
+      <ul class="exp-list">
+        <li><strong>A.</strong> Sai (đáp án cần chọn). Khi mặt phẳng vuông góc $\vec{B}$ ($\theta = 0^\circ$ hoặc $180^\circ$), từ thông đạt cực đại $|\Phi_B| = BS$, nhưng momen ngẫu lực từ $\tau = p_m B\sin\theta = 0$.</li>
+        <li><strong>B.</strong> Đúng (không chọn). Mặt phẳng song song $\vec{B}$ tương ứng góc $\theta = (\vec{p}_m, \vec{B}) = 90^\circ \Rightarrow \Phi_B = BS\cos 90^\circ = 0$ và $\tau = p_m B\sin 90^\circ = p_m B$ (cực đại).</li>
+        <li><strong>C.</strong> Đúng (không chọn). Thế năng từ $U_m = -p_m B\cos\theta$ đạt cực tiểu $-p_m B$ tại $\theta = 0^\circ$ (bền) và cực đại $+p_m B$ tại $\theta = 180^\circ$ (không bền).</li>
+        <li><strong>D.</strong> Đúng (không chọn). $A_{\text{ngoại}} = U_m(180^\circ) - U_m(0^\circ) = p_m B - (-p_m B) = 2p_m B$.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const blocks = document.querySelectorAll('.question-block');
+  const statusBar = document.getElementById('statusBar');
+  const resetBtn = document.getElementById('resetBtn');
+  const total = blocks.length;
+  let answered = 0;
+  let correct = 0;
+
+  function updateStatus() {
+    statusBar.innerHTML = 'Đã làm: ' + answered + '/' + total + ' &nbsp;|&nbsp; Đúng: ' + correct;
+  }
+
+  blocks.forEach(function(block) {
+    const correctOpt = block.getAttribute('data-ans');
+    const buttons = block.querySelectorAll('.opt-btn');
+    const exp = block.querySelector('.explanation');
+
+    buttons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        if (block.classList.contains('answered')) return;
+        block.classList.add('answered');
+        answered += 1;
+
+        const chosen = btn.getAttribute('data-opt');
+        if (chosen === correctOpt) {
+          correct += 1;
+        }
+
+        buttons.forEach(function(b) {
+          b.disabled = true;
+          const opt = b.getAttribute('data-opt');
+          const mark = document.createElement('span');
+          mark.className = 'opt-mark';
+
+          if (opt === correctOpt && opt === chosen) {
+            b.classList.add('is-correct');
+            mark.textContent = '[Đúng]';
+            b.appendChild(mark);
+          } else if (opt === correctOpt) {
+            b.classList.add('is-correct');
+            mark.textContent = '[Đáp án đúng]';
+            b.appendChild(mark);
+          } else if (opt === chosen) {
+            b.classList.add('is-wrong');
+            mark.textContent = '[Sai]';
+            b.appendChild(mark);
+          } else {
+            b.classList.add('is-dim');
+          }
+        });
+
+        exp.classList.add('show');
+        updateStatus();
+      });
+    });
+  });
+
+  resetBtn.addEventListener('click', function() {
+    answered = 0;
+    correct = 0;
+    blocks.forEach(function(block) {
+      block.classList.remove('answered');
+      block.querySelectorAll('.opt-btn').forEach(function(b) {
+        b.disabled = false;
+        b.classList.remove('is-correct', 'is-wrong', 'is-dim');
+        const m = b.querySelector('.opt-mark');
+        if (m) m.remove();
+      });
+      block.querySelector('.explanation').classList.remove('show');
+    });
+    updateStatus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
